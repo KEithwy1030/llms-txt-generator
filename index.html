@@ -263,11 +263,12 @@
 
 <section aria-labelledby="download-h">
   <h2 id="download-h">Step 3 &mdash; Download your file</h2>
-  <p class="muted">Only download after Step 2 says the format is correct. The buttons stay greyed out until your file has at least one link.</p>
+  <p class="muted">Only download after Step 2 says the format is correct. The buttons stay greyed out until your file has at least one link &mdash; either the file you generated in Step 1, or a file you pasted and checked in Step 2.</p>
   <div>
     <button class="btn secondary" id="copyBtn" type="button" disabled>Copy</button>
     <button class="btn secondary" id="downloadBtn" type="button" disabled>Download llms.txt</button>
   </div>
+  <p class="muted" id="step3Note" style="font-size:.9rem" hidden></p>
   <p class="muted" id="downloadNote" style="font-size:.9rem" hidden>Downloaded! Next step: send the file to the person who manages your website &mdash; see &ldquo;After you generate&rdquo; below.</p>
 </section>
 
@@ -452,12 +453,13 @@ function validateLlmsTxt(text) {
   });
   var noNote = [];
   lines.forEach(function (l, i) {
-    if (/^- \[[^\]]*\]\([^)]*\)\s*$/.test(l.trim())) noNote.push({ line: i + 1, group: groupByLine[i + 1] || "Pages" });
+    var nm = l.trim().match(/^-\s*\[([^\]]*)\]\(([^)]*)\)\s*:?\s*$/);
+    if (nm) noNote.push({ line: i + 1, group: groupByLine[i + 1] || "Pages", title: nm[1].trim() || nm[2].trim() });
   });
   if (noNote.length) {
-    var shown = noNote.slice(0, 4).map(function (e) { return e.group + " (line " + e.line + ")"; }).join(", ");
+    var shown = noNote.slice(0, 4).map(function (e) { return "\u201c" + e.title + "\u201d in " + e.group + " (line " + e.line + ")"; }).join(", ");
     if (noNote.length > 4) shown += ", and " + (noNote.length - 4) + " more";
-    add("tip", noNote.length + " link(s) have no note: " + shown + ".");
+    add("warn", noNote.length + " link(s) have no note: " + shown + ".");
   }
   var exampleLinks = [];
   var seenExample = {};
@@ -534,6 +536,28 @@ if (typeof document !== "undefined" && document.getElementById) {
   var outEl = document.getElementById("output");
   var gutterEl = document.getElementById("outGutter");
   var lastCheckWasGenerated = false;
+  var checkedPasteText = null;
+  var generatedHasLinks = false;
+  var step3Source = "generated";
+  function currentStep3Text() {
+    if (step3Source === "paste" && checkedPasteText) return checkedPasteText;
+    return outEl.value;
+  }
+  function syncStep3() {
+    var enabled = generatedHasLinks || !!checkedPasteText;
+    document.getElementById("copyBtn").disabled = !enabled;
+    document.getElementById("downloadBtn").disabled = !enabled;
+    var note = document.getElementById("step3Note");
+    if (note) {
+      if (!enabled) { note.hidden = true; }
+      else {
+        note.hidden = false;
+        note.textContent = (step3Source === "paste" && checkedPasteText)
+          ? "Ready to copy or download: the file you pasted and checked in Step 2."
+          : "Ready to copy or download: the file you generated in Step 1.";
+      }
+    }
+  }
   var regenTimer = null;
   function syncLineNumbers() {
     var n = outEl.value ? outEl.value.split("\n").length : 1;
@@ -685,7 +709,7 @@ if (typeof document !== "undefined" && document.getElementById) {
     doCheck(true);
     document.getElementById("check-h").scrollIntoView();
   });
-  document.getElementById("pasteInput").addEventListener("input", function () { lastCheckWasGenerated = false; });
+  document.getElementById("pasteInput").addEventListener("input", function () { lastCheckWasGenerated = false; checkedPasteText = null; syncStep3(); });
   function doGenerate(silent) {
     var out = document.getElementById("output");
     var stat = document.getElementById("outputStat");
@@ -699,8 +723,9 @@ if (typeof document !== "undefined" && document.getElementById) {
       var nm = cleanText(document.getElementById("siteName").value) || "your website";
       document.getElementById("outputPreview").textContent = "AI will see: \u201c" + nm + "\u201d, one sentence about your website, and " + v.sections + (v.sections === 1 ? " group" : " groups") + " with " + v.links + (v.links === 1 ? " link." : " links.");
       document.getElementById("thinWarning").hidden = !(v.links === 0 || v.sections === 0);
-      document.getElementById("copyBtn").disabled = v.links === 0;
-      document.getElementById("downloadBtn").disabled = v.links === 0;
+      generatedHasLinks = v.links > 0;
+      if (generatedHasLinks) step3Source = "generated";
+      syncStep3();
       document.getElementById("checkGeneratedBtn").disabled = false;
       if (lastCheckWasGenerated && v.links > 0) {
         document.getElementById("pasteInput").value = text;
@@ -711,8 +736,8 @@ if (typeof document !== "undefined" && document.getElementById) {
       renderOutputLinks("");
       stat.textContent = silent ? "" : err.message;
       document.getElementById("thinWarning").hidden = true;
-      document.getElementById("copyBtn").disabled = true;
-      document.getElementById("downloadBtn").disabled = true;
+      generatedHasLinks = false;
+      syncStep3();
       document.getElementById("checkGeneratedBtn").disabled = true;
     }
     syncLineNumbers();
@@ -728,19 +753,23 @@ if (typeof document !== "undefined" && document.getElementById) {
     scheduleRegenerate();
   });
   document.getElementById("copyBtn").addEventListener("click", function () {
-    var out = document.getElementById("output");
-    var done = function () { this.textContent = "Copied!"; var b = this; setTimeout(function () { b.textContent = "Copy"; }, 2000); };
+    var text = currentStep3Text();
+    var btn = this;
+    var done = function () { btn.textContent = "Copied!"; setTimeout(function () { btn.textContent = "Copy"; }, 2000); };
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      var btn = this;
-      navigator.clipboard.writeText(out.value).then(function () { done.call(btn); });
+      navigator.clipboard.writeText(text).then(function () { done(); });
     } else {
-      out.select();
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
       document.execCommand("copy");
-      done.call(this);
+      ta.remove();
+      done();
     }
   });
   document.getElementById("downloadBtn").addEventListener("click", function () {
-    var blob = new Blob([document.getElementById("output").value], { type: "text/plain;charset=utf-8" });
+    var blob = new Blob([currentStep3Text()], { type: "text/plain;charset=utf-8" });
     var a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
     a.download = "llms.txt";
@@ -782,20 +811,25 @@ if (typeof document !== "undefined" && document.getElementById) {
   function doCheck(scroll) {
     var text = document.getElementById("pasteInput").value;
     var box = document.getElementById("checkResults");
-    if (!text.trim()) { box.innerHTML = "<p class=\"check\"><span class=\"fail\">Nothing pasted yet.</span> Paste a llms.txt file first.</p>"; return; }
+    if (!text.trim()) { checkedPasteText = null; syncStep3(); box.innerHTML = "<p class=\"check\"><span class=\"fail\">Nothing pasted yet.</span> Paste a llms.txt file first.</p>"; return; }
     var r = validateLlmsTxt(text);
     var label = r.verdict === "valid" ? "<span class=\"ok\">Format is correct.</span>"
       : r.verdict === "valid with warnings" ? "<span class=\"warn\">Format is correct, with a few things to fix.</span>"
       : "<span class=\"fail\">Format doesn&rsquo;t pass yet.</span>";
     var html = "<p class=\"check\"><strong>This check only looks at the format. It does not open your pages, so a mistyped link still passes &mdash; please click each link yourself to make sure it really exists.</strong></p>";
-    html += "<p class=\"check\">" + label + " Found " + r.sections + (r.sections === 1 ? " group" : " groups") + " and " + r.links + (r.links === 1 ? " link" : " links") + ".</p>";
-    if (r.verdict !== "invalid") html += "<p class=\"muted\" style=\"font-size:.85rem\">Format correct only means the structure is right &mdash; it doesn&rsquo;t mean the links open.</p>";
+    var caveat = r.verdict === "invalid"
+      ? " This check never opens your pages, so a mistyped link can still pass &mdash; click each link yourself to make sure it really exists."
+      : " Format correct only means the structure is right &mdash; it doesn&rsquo;t mean the links open, so a mistyped link still passes. Click each link yourself to make sure it really exists.";
+    html += "<p class=\"check\">" + label + " Found " + r.sections + (r.sections === 1 ? " group" : " groups") + " and " + r.links + (r.links === 1 ? " link" : " links") + "." + caveat + "</p>";
     r.checks.forEach(function (c) {
       var cls = c.status === "ok" ? "ok" : c.status === "warn" ? "warn" : c.status === "tip" ? "tip" : "fail";
       var mark = c.status === "ok" ? "Good" : c.status === "warn" ? "Heads up" : c.status === "tip" ? "Tip" : "Needs fixing";
       html += "<p class=\"check\"><span class=\"" + cls + "\">" + mark + ":</span> " + esc(plainCheck(c.message)) + "</p>";
     });
     box.innerHTML = html;
+    if (r.verdict !== "invalid" && r.links > 0) { checkedPasteText = text; step3Source = "paste"; }
+    else { checkedPasteText = null; }
+    syncStep3();
     if (scroll) box.scrollIntoView({ block: "nearest" });
   }
   document.getElementById("checkBtn").addEventListener("click", function () { lastCheckWasGenerated = false; doCheck(true); });
@@ -803,6 +837,8 @@ if (typeof document !== "undefined" && document.getElementById) {
     document.getElementById("pasteInput").value = "";
     document.getElementById("checkResults").innerHTML = "";
     lastCheckWasGenerated = false;
+    checkedPasteText = null;
+    syncStep3();
   });
   document.getElementById("loadPasteExample").addEventListener("click", function () {
     document.getElementById("pasteInput").value = buildLlmsTxt(EXAMPLE);
