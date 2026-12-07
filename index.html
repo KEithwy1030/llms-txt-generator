@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>llms.txt Generator — Free, No Signup</title>
+<meta name="description" content="Free llms.txt generator: build a llms.txt file for your website in about 30 seconds. Add your pages, generate the file, copy or download it. Paste-check an existing file, too. No signup, everything runs in your browser.">
+<link rel="canonical" href="https://llms-txt-generator.vercel.app/">
+<link rel="describedby" href="/llms.txt">
+<meta property="og:title" content="llms.txt Generator — Free, No Signup">
+<meta property="og:description" content="Build a llms.txt file for your website in about 30 seconds. Free, no signup, runs entirely in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://llms-txt-generator.vercel.app/">
+<meta name="robots" content="index, follow">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "llms.txt Generator",
+      "url": "https://llms-txt-generator.vercel.app/",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Any",
+      "description": "Free llms.txt generator: build a llms.txt file for your website in about 30 seconds, no signup. Everything runs in your browser.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "isAccessibleForFree": true
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "What is an llms.txt file?", "acceptedAnswer": { "@type": "Answer", "text": "An llms.txt file is a Markdown file placed at the root of a website (for example, yoursite.com/llms.txt). It gives AI systems a short, structured overview of the site: what it is, and links to the pages that matter, so an agent can find the right information without crawling every page. The format is described at llmstxt.org." } },
+        { "@type": "Question", "name": "Where do I put the generated file?", "acceptedAnswer": { "@type": "Answer", "text": "Upload the file as llms.txt at the root of your website, so it is reachable at yoursite.com/llms.txt. A file can also live at a subpath, such as yoursite.com/docs/llms.txt, where it covers the pages under that path." } },
+        { "@type": "Question", "name": "Will AI assistants actually read my llms.txt?", "acceptedAnswer": { "@type": "Answer", "text": "No guarantee. llms.txt is a proposal, not a standard every assistant follows. It is adopted by documentation platforms and by some AI labs for their own docs, and agents that look for it can use it. Think of it as a helpful signpost, not a promise of being cited or quoted." } },
+        { "@type": "Question", "name": "Does anything I type leave my browser?", "acceptedAnswer": { "@type": "Answer", "text": "No. Generating and checking run entirely in your browser. Nothing you type is sent to a server." } },
+        { "@type": "Question", "name": "What should go in each section?", "acceptedAnswer": { "@type": "Answer", "text": "Group your links under short H2 headings such as Docs, Guides, or About. Each link gets a one-line note saying what the page is for. Keep the file short enough to fit in a model's context window and let the links carry the detail." } },
+        { "@type": "Question", "name": "How long should an llms.txt file be?", "acceptedAnswer": { "@type": "Answer", "text": "Short. A few dozen lines and a handful of links is typical. If the file gets long, trim it to the pages an agent actually needs and link out for the rest." } }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  :root { --ink:#1f2937; --muted:#6b7280; --line:#e5e7eb; --accent:#0f766e; --accent-dark:#0b5e57; --bg:#ffffff; --soft:#f8fafc; --warn:#b45309; --bad:#b91c1c; --good:#15803d; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; color:var(--ink); background:var(--bg); line-height:1.6; }
+  .wrap { max-width:880px; margin:0 auto; padding:0 20px 64px; }
+  header { padding:48px 0 8px; }
+  h1 { font-size:2.1rem; line-height:1.2; margin:0 0 8px; letter-spacing:-0.02em; }
+  .tagline { font-size:1.1rem; color:var(--muted); margin:0 0 24px; }
+  .badge { display:inline-block; font-size:.8rem; font-weight:600; color:var(--accent-dark); background:#ccfbf1; border:1px solid #99f6e4; border-radius:999px; padding:2px 10px; margin-bottom:12px; }
+  h2 { font-size:1.35rem; margin:40px 0 8px; letter-spacing:-0.01em; }
+  h3 { font-size:1.05rem; margin:24px 0 6px; }
+  p { margin:8px 0; }
+  .muted { color:var(--muted); }
+  .card { border:1px solid var(--line); border-radius:12px; padding:20px; background:var(--soft); margin:16px 0; }
+  label { display:block; font-weight:600; font-size:.9rem; margin:14px 0 4px; }
+  label span { font-weight:400; color:var(--muted); }
+  input[type=text], input[type=url], textarea { width:100%; padding:10px 12px; font:inherit; font-size:.95rem; border:1px solid #d1d5db; border-radius:8px; background:#fff; color:var(--ink); }
+  input:focus, textarea:focus { outline:2px solid var(--accent); outline-offset:1px; border-color:var(--accent); }
+  textarea { min-height:120px; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.85rem; line-height:1.5; }
+  textarea#output { min-height:280px; background:#fff; }
+  .row-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  @media (max-width:640px){ .row-grid { grid-template-columns:1fr; } h1 { font-size:1.7rem; } }
+  table { width:100%; border-collapse:collapse; margin:8px 0; }
+  th, td { text-align:left; padding:6px 8px 6px 0; vertical-align:top; }
+  th { font-size:.85rem; color:var(--muted); font-weight:600; }
+  .link-row input { padding:8px 10px; font-size:.9rem; }
+  .btn { display:inline-block; font:inherit; font-weight:600; font-size:.95rem; padding:10px 18px; border-radius:8px; border:1px solid var(--accent); background:var(--accent); color:#fff; cursor:pointer; margin:6px 8px 6px 0; }
+  .btn:hover { background:var(--accent-dark); }
+  .btn.secondary { background:#fff; color:var(--accent-dark); }
+  .btn.secondary:hover { background:#f0fdfa; }
+  .btn.small { padding:6px 12px; font-size:.85rem; }
+  .btn:disabled { opacity:.55; cursor:default; }
+  .steps { counter-reset:step; list-style:none; padding:0; }
+  .steps li { counter-increment:step; margin:12px 0; padding-left:40px; position:relative; }
+  .steps li::before { content:counter(step); position:absolute; left:0; top:0; width:28px; height:28px; border-radius:50%; background:var(--accent); color:#fff; font-weight:700; text-align:center; line-height:28px; font-size:.9rem; }
+  .check { margin:6px 0; }
+  .check .ok { color:var(--good); font-weight:700; }
+  .check .warn { color:var(--warn); font-weight:700; }
+  .check .fail { color:var(--bad); font-weight:700; }
+  details { border:1px solid var(--line); border-radius:8px; padding:12px 16px; margin:10px 0; background:#fff; }
+  details summary { font-weight:600; cursor:pointer; }
+  details p { color:var(--muted); }
+  footer { border-top:1px solid var(--line); margin-top:48px; padding-top:20px; color:var(--muted); font-size:.9rem; }
+  .stat { font-size:.9rem; color:var(--muted); margin:6px 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <span class="badge">Free &middot; No signup &middot; Runs in your browser</span>
+  <h1>llms.txt Generator</h1>
+  <p class="tagline">Build a llms.txt file for your website in about 30 seconds. Fill in your site, add your pages, generate the file, and put it at yoursite.com/llms.txt.</p>
+</header>
+
+<main>
+<section aria-labelledby="gen-h">
+  <h2 id="gen-h">Generate your llms.txt</h2>
+  <div class="card">
+    <label for="siteName">Site name</label>
+    <input type="text" id="siteName" placeholder="Example Bakery" autocomplete="off">
+
+    <label for="siteDesc">One-line description <span>&mdash; a short summary of what the site is</span></label>
+    <input type="text" id="siteDesc" placeholder="A family-run bakery in Portland selling sourdough, pastries, and baking classes." autocomplete="off">
+
+    <label for="homeUrl">Homepage URL</label>
+    <input type="url" id="homeUrl" placeholder="https://example-bakery.com/" autocomplete="off">
+
+    <label for="baseUrl">Base URL <span>&mdash; optional, used to resolve relative links; defaults to your homepage</span></label>
+    <input type="url" id="baseUrl" placeholder="https://example-bakery.com/" autocomplete="off">
+
+    <h3>Pages to include</h3>
+    <p class="muted" style="font-size:.9rem">Group pages under short headings such as About, Docs, or Guides. Each link gets a one-line note.</p>
+    <table>
+      <thead><tr><th style="width:18%">Section</th><th style="width:22%">Link title</th><th style="width:34%">URL</th><th>Note <span style="font-weight:400">(optional)</span></th><th></th></tr></thead>
+      <tbody id="linkRows"></tbody>
+    </table>
+    <button class="btn secondary small" id="addRow" type="button">+ Add a page</button>
+    <button class="btn secondary small" id="loadExample" type="button">Load example</button>
+    <div style="margin-top:16px">
+      <button class="btn" id="generate" type="button">Generate llms.txt</button>
+    </div>
+  </div>
+
+  <label for="output">Your llms.txt</label>
+  <textarea id="output" readonly placeholder="Your generated file will appear here."></textarea>
+  <p class="stat" id="outputStat"></p>
+  <div>
+    <button class="btn secondary" id="copyBtn" type="button" disabled>Copy</button>
+    <button class="btn secondary" id="downloadBtn" type="button" disabled>Download llms.txt</button>
+  </div>
+</section>
+
+<section aria-labelledby="check-h">
+  <h2 id="check-h">Check an existing llms.txt</h2>
+  <p class="muted">Paste a llms.txt file below. It is checked in your browser only &mdash; nothing is uploaded or sent anywhere.</p>
+  <label for="pasteInput">Paste your llms.txt content</label>
+  <textarea id="pasteInput" placeholder="# Your Site&#10;&#10;> A short summary of your site.&#10;&#10;## Docs&#10;- [Getting started](https://example.com/docs/start): How to begin"></textarea>
+  <div>
+    <button class="btn" id="checkBtn" type="button">Check this file</button>
+  </div>
+  <div id="checkResults" aria-live="polite"></div>
+</section>
+
+<section aria-labelledby="how-h">
+  <h2 id="how-h">How it works</h2>
+  <ol class="steps">
+    <li><strong>Describe your site.</strong> Name, one-line summary, and homepage address. That becomes the H1 and the blockquote at the top of the file.</li>
+    <li><strong>Add your pages.</strong> List the pages an AI agent actually needs, grouped under short headings, each with a one-line note.</li>
+    <li><strong>Generate, copy, upload.</strong> Copy the file or download it, then upload it as <code>llms.txt</code> at the root of your website so it is reachable at <code>yoursite.com/llms.txt</code>.</li>
+  </ol>
+</section>
+
+<section aria-labelledby="faq-h">
+  <h2 id="faq-h">Frequently asked questions</h2>
+  <details>
+    <summary>What is an llms.txt file?</summary>
+    <p>An llms.txt file is a Markdown file placed at the root of a website (for example, yoursite.com/llms.txt). It gives AI systems a short, structured overview of the site: what it is, and links to the pages that matter, so an agent can find the right information without crawling every page. The format is described at llmstxt.org.</p>
+  </details>
+  <details>
+    <summary>Where do I put the generated file?</summary>
+    <p>Upload the file as llms.txt at the root of your website, so it is reachable at yoursite.com/llms.txt. A file can also live at a subpath, such as yoursite.com/docs/llms.txt, where it covers the pages under that path.</p>
+  </details>
+  <details>
+    <summary>Will AI assistants actually read my llms.txt?</summary>
+    <p>No guarantee. llms.txt is a proposal, not a standard every assistant follows. It is adopted by documentation platforms and by some AI labs for their own docs, and agents that look for it can use it. Think of it as a helpful signpost, not a promise of being cited or quoted.</p>
+  </details>
+  <details>
+    <summary>Does anything I type leave my browser?</summary>
+    <p>No. Generating and checking run entirely in your browser. Nothing you type is sent to a server.</p>
+  </details>
+  <details>
+    <summary>What should go in each section?</summary>
+    <p>Group your links under short H2 headings such as Docs, Guides, or About. Each link gets a one-line note saying what the page is for. Keep the file short enough to fit in a model's context window and let the links carry the detail.</p>
+  </details>
+  <details>
+    <summary>How long should an llms.txt file be?</summary>
+    <p>Short. A few dozen lines and a handful of links is typical. If the file gets long, trim it to the pages an agent actually needs and link out for the rest.</p>
+  </details>
+</section>
+</main>
+
+<footer>
+  <p>llms.txt Generator &mdash; free, no signup, no tracking. The llms.txt format is described at <a href="https://llmstxt.org/">llmstxt.org</a>. This tool generates files following that format (v2.1): an H1 with the site name, a blockquote summary, an optional Base URL line, and H2 sections with Markdown link lists.</p>
+</footer>
+</div>
+
+<script>
+/* Pure functions: no DOM access, so they can be tested in Node. */
+function cleanText(s) {
+  return String(s == null ? "" : s).replace(/[\r\n]+/g, " ").replace(/\s+/g, " ").trim();
+}
+function cleanLinkText(s) {
+  return cleanText(s).replace(/[\[\]]/g, "");
+}
+function buildLlmsTxt(data) {
+  var name = cleanText(data.name);
+  if (!name) throw new Error("Site name is required.");
+  var lines = ["# " + name];
+  var desc = String(data.description || "").trim();
+  if (desc) {
+    desc.split(/\r?\n/).forEach(function (l) {
+      var t = l.trim();
+      if (t) lines.push("> " + t);
+    });
+  }
+  var base = cleanText(data.baseUrl || data.homeUrl || "");
+  if (base) lines.push("Base URL: " + base);
+  lines.push("");
+  var rows = (data.rows || []).filter(function (r) {
+    return cleanText(r.title) && cleanText(r.url);
+  });
+  var order = [];
+  var bySection = {};
+  rows.forEach(function (r) {
+    var sec = cleanText(r.section) || "Pages";
+    if (!bySection[sec]) { bySection[sec] = []; order.push(sec); }
+    bySection[sec].push(r);
+  });
+  order.forEach(function (sec) {
+    lines.push("## " + sec);
+    bySection[sec].forEach(function (r) {
+      var item = "- [" + cleanLinkText(r.title) + "](" + cleanText(r.url) + ")";
+      var note = cleanText(r.note);
+      if (note) item += ": " + note;
+      lines.push(item);
+    });
+    lines.push("");
+  });
+  return lines.join("\n").replace(/\n{3,}/g, "\n\n").replace(/\s+$/, "") + "\n";
+}
+
+function byteLength(text) {
+  if (typeof TextEncoder !== "undefined") return new TextEncoder().encode(text).length;
+  return Buffer.byteLength(text, "utf8");
+}
+
+function validateLlmsTxt(text) {
+  var raw = String(text == null ? "" : text);
+  var lines = raw.split(/\r?\n/);
+  var nonEmpty = lines.filter(function (l) { return l.trim() !== ""; }).length;
+  var checks = [];
+  function add(status, msg) { checks.push({ status: status, message: msg }); }
+  var h1s = lines.filter(function (l) { return l.trim().startsWith("# "); });
+  if (h1s.length === 0) add("fail", "No H1 found. A llms.txt file must start with an H1 holding the site or project name.");
+  else if (h1s.length === 1) add("ok", "H1 present: \u201c" + h1s[0].replace(/^#\s+/, "").trim() + "\u201d.");
+  else add("warn", h1s.length + " H1 headings found. Only one H1 is expected; extra H1s should be H2 sections.");
+  var hasQuote = lines.some(function (l) { return l.trim().startsWith(">"); });
+  add(hasQuote ? "ok" : "warn", hasQuote ? "Summary blockquote present." : "No blockquote summary. Add a short \u201c> ...\u201d summary under the H1.");
+  var h2s = lines.filter(function (l) { return l.trim().startsWith("## "); }).length;
+  add(h2s > 0 ? "ok" : "warn", h2s > 0 ? h2s + " section(s) (H2) found." : "No H2 sections. Group links under H2 headings such as Docs or Guides.");
+  var linkRe = /\[([^\]]*)\]\(([^)]*)\)/g, m, links = [], emptyTitle = 0, emptyUrl = 0, relative = 0;
+  while ((m = linkRe.exec(raw)) !== null) {
+    links.push(m);
+    if (!m[1].trim()) emptyTitle++;
+    if (!m[2].trim()) emptyUrl++;
+    else if (!/^[a-z][a-z0-9+.-]*:\/\//i.test(m[2].trim())) relative++;
+  }
+  if (links.length === 0) add("fail", "No Markdown links found. A llms.txt file is a list of links to your pages.");
+  else add("ok", links.length + " link(s) found" + (relative ? ", " + relative + " relative (resolved against Base URL or the file URL)" : ", all absolute") + ".");
+  if (emptyTitle) add("fail", emptyTitle + " link(s) with an empty title.");
+  if (emptyUrl) add("fail", emptyUrl + " link(s) with an empty URL.");
+  var looksHtml = /<!doctype\s+html/i.test(raw) || /<html[\s>]/i.test(raw);
+  if (looksHtml) add("fail", "Content looks like an HTML page, not a llms.txt file. This often means a soft 404 page was served instead of the file.");
+  var nonWs = raw.replace(/\s+/g, "").length;
+  if (nonWs < 50) add("fail", "File looks trivial: only " + nonWs + " non-whitespace characters (a usable file usually has at least 50).");
+  var verdict = "valid";
+  if (checks.some(function (c) { return c.status === "fail"; })) verdict = "invalid";
+  else if (checks.some(function (c) { return c.status === "warn"; })) verdict = "valid with warnings";
+  return {
+    verdict: verdict,
+    lines: lines.length,
+    nonEmptyLines: nonEmpty,
+    chars: raw.length,
+    bytes: byteLength(raw),
+    links: links.length,
+    sections: h2s,
+    checks: checks
+  };
+}
+
+var EXAMPLE = {
+  name: "Example Bakery",
+  description: "A family-run bakery in Portland selling sourdough, pastries, and baking classes.",
+  homeUrl: "https://example-bakery.com/",
+  baseUrl: "https://example-bakery.com/",
+  rows: [
+    { section: "About", title: "Our story", url: "https://example-bakery.com/about", note: "How the bakery started" },
+    { section: "Menu", title: "Seasonal menu", url: "https://example-bakery.com/menu", note: "What is baking this week" },
+    { section: "Classes", title: "Sourdough classes", url: "https://example-bakery.com/classes", note: "Weekend baking classes and booking" }
+  ]
+};
+
+/* DOM wiring — skipped when there is no document (e.g. Node tests). */
+if (typeof document !== "undefined" && document.getElementById) {
+  var rowsEl = document.getElementById("linkRows");
+  function rowHtml(r) {
+    return "<tr class=\"link-row\">" +
+      "<td><input type=\"text\" data-f=\"section\" value=\"" + esc(r.section) + "\" placeholder=\"Docs\"></td>" +
+      "<td><input type=\"text\" data-f=\"title\" value=\"" + esc(r.title) + "\" placeholder=\"Getting started\"></td>" +
+      "<td><input type=\"url\" data-f=\"url\" value=\"" + esc(r.url) + "\" placeholder=\"https://example.com/page\"></td>" +
+      "<td><input type=\"text\" data-f=\"note\" value=\"" + esc(r.note) + "\" placeholder=\"What this page is for\"></td>" +
+      "<td><button type=\"button\" class=\"btn secondary small\" data-remove aria-label=\"Remove this page\">&times;</button></td></tr>";
+  }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+  function addRow(r) {
+    var tmp = document.createElement("tbody");
+    tmp.innerHTML = rowHtml(r || { section: "", title: "", url: "", note: "" });
+    rowsEl.appendChild(tmp.firstChild);
+  }
+  function readRows() {
+    var out = [];
+    rowsEl.querySelectorAll("tr").forEach(function (tr) {
+      var get = function (f) { var el = tr.querySelector("[data-f=\"" + f + "\"]"); return el ? el.value : ""; };
+      out.push({ section: get("section"), title: get("title"), url: get("url"), note: get("note") });
+    });
+    return out;
+  }
+  function readForm() {
+    return {
+      name: document.getElementById("siteName").value,
+      description: document.getElementById("siteDesc").value,
+      homeUrl: document.getElementById("homeUrl").value,
+      baseUrl: document.getElementById("baseUrl").value,
+      rows: readRows()
+    };
+  }
+  function fillForm(d) {
+    document.getElementById("siteName").value = d.name || "";
+    document.getElementById("siteDesc").value = d.description || "";
+    document.getElementById("homeUrl").value = d.homeUrl || "";
+    document.getElementById("baseUrl").value = d.baseUrl || "";
+    rowsEl.innerHTML = "";
+    (d.rows || []).forEach(addRow);
+    if (!d.rows || !d.rows.length) addRow();
+  }
+  rowsEl.addEventListener("click", function (e) {
+    if (e.target && e.target.hasAttribute("data-remove")) {
+      var tr = e.target.closest("tr");
+      if (tr) tr.remove();
+      if (!rowsEl.querySelectorAll("tr").length) addRow();
+    }
+  });
+  document.getElementById("addRow").addEventListener("click", function () { addRow(); });
+  document.getElementById("loadExample").addEventListener("click", function () {
+    fillForm(EXAMPLE);
+    document.getElementById("generate").click();
+  });
+  document.getElementById("generate").addEventListener("click", function () {
+    var out = document.getElementById("output");
+    var stat = document.getElementById("outputStat");
+    try {
+      var text = buildLlmsTxt(readForm());
+      out.value = text;
+      var v = validateLlmsTxt(text);
+      stat.textContent = v.lines + " lines · " + v.bytes + " bytes · " + v.links + " links · " + v.sections + " sections";
+      document.getElementById("copyBtn").disabled = false;
+      document.getElementById("downloadBtn").disabled = false;
+    } catch (err) {
+      out.value = "";
+      stat.textContent = err.message;
+      document.getElementById("copyBtn").disabled = true;
+      document.getElementById("downloadBtn").disabled = true;
+    }
+  });
+  document.getElementById("copyBtn").addEventListener("click", function () {
+    var out = document.getElementById("output");
+    var done = function () { this.textContent = "Copied!"; var b = this; setTimeout(function () { b.textContent = "Copy"; }, 2000); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      var btn = this;
+      navigator.clipboard.writeText(out.value).then(function () { done.call(btn); });
+    } else {
+      out.select();
+      document.execCommand("copy");
+      done.call(this);
+    }
+  });
+  document.getElementById("downloadBtn").addEventListener("click", function () {
+    var blob = new Blob([document.getElementById("output").value], { type: "text/plain;charset=utf-8" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "llms.txt";
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  });
+  document.getElementById("checkBtn").addEventListener("click", function () {
+    var text = document.getElementById("pasteInput").value;
+    var box = document.getElementById("checkResults");
+    if (!text.trim()) { box.innerHTML = "<p class=\"check\"><span class=\"fail\">Empty.</span> Paste a llms.txt file first.</p>"; return; }
+    var r = validateLlmsTxt(text);
+    var label = r.verdict === "valid" ? "<span class=\"ok\">Looks valid.</span>"
+      : r.verdict === "valid with warnings" ? "<span class=\"warn\">Valid, with warnings.</span>"
+      : "<span class=\"fail\">Not a usable llms.txt file.</span>";
+    var html = "<p class=\"check\">" + label + " " + r.lines + " lines (" + r.nonEmptyLines + " non-empty) · " + r.chars + " characters · " + r.bytes + " bytes · " + r.links + " links · " + r.sections + " sections.</p>";
+    r.checks.forEach(function (c) {
+      var cls = c.status === "ok" ? "ok" : c.status === "warn" ? "warn" : "fail";
+      var mark = c.status === "ok" ? "Pass" : c.status === "warn" ? "Warning" : "Fail";
+      html += "<p class=\"check\"><span class=\"" + cls + "\">" + mark + ":</span> " + esc(c.message) + "</p>";
+    });
+    box.innerHTML = html;
+  });
+  fillForm({ name: "", description: "", homeUrl: "", baseUrl: "", rows: [
+    { section: "Docs", title: "", url: "", note: "" },
+    { section: "Docs", title: "", url: "", note: "" },
+    { section: "Guides", title: "", url: "", note: "" }
+  ] });
+}
+</script>
+</body>
+</html>
