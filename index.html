@@ -181,7 +181,6 @@
     <a href="#spec">Spec</a>
     <a href="#faq-h">FAQ</a>
   </nav>
-  <p class="side-note">Free &middot; No signup<br>Runs in your browser</p>
 </aside>
 <div class="main" id="top">
 <header>
@@ -203,7 +202,7 @@
           <input type="text" id="siteName" placeholder="Example Bakery" autocomplete="off">
 
           <label for="siteDesc">One-line description <span>&mdash; a short summary of what the site is</span></label>
-          <input type="text" id="siteDesc" placeholder="A family-run bakery in Portland selling sourdough, pastries, and baking classes." autocomplete="off">
+          <input type="text" id="siteDesc" placeholder="A family-run bakery in Portland" autocomplete="off">
 
           <label for="homeUrl">Homepage URL</label>
           <input type="url" id="homeUrl" placeholder="https://example-bakery.com/" autocomplete="off">
@@ -215,7 +214,7 @@
           <p class="muted" style="font-size:.9rem">Group pages under short headings such as About, Docs, or Guides. Each link gets a one-line note.</p>
           <div class="table-scroll">
           <table>
-            <thead><tr><th style="width:18%">Section</th><th style="width:22%">Link title</th><th style="width:34%">URL</th><th>Note <span style="font-weight:400">(optional)</span></th><th></th></tr></thead>
+            <thead><tr><th style="width:14%">Section</th><th style="width:26%">Link title</th><th style="width:28%">URL</th><th>Note <span style="font-weight:400">(optional)</span></th><th></th></tr></thead>
             <tbody id="linkRows"></tbody>
           </table>
           </div>
@@ -426,7 +425,7 @@ if (typeof document !== "undefined" && document.getElementById) {
       "<td><input type=\"text\" data-f=\"section\" value=\"" + esc(r.section) + "\" placeholder=\"Docs\"></td>" +
       "<td><input type=\"text\" data-f=\"title\" value=\"" + esc(r.title) + "\" placeholder=\"Getting started\"></td>" +
       "<td><input type=\"url\" data-f=\"url\" value=\"" + esc(r.url) + "\" placeholder=\"https://example.com/page\"></td>" +
-      "<td><input type=\"text\" data-f=\"note\" value=\"" + esc(r.note) + "\" placeholder=\"What this page is for\"></td>" +
+      "<td><input type=\"text\" data-f=\"note\" value=\"" + esc(r.note) + "\" placeholder=\"Page summary\"></td>" +
       "<td><button type=\"button\" class=\"btn secondary small\" data-remove aria-label=\"Remove this page\">&times;</button></td></tr>";
   }
   function esc(s) {
