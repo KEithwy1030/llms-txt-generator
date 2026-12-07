@@ -8,6 +8,10 @@
 <meta name="description" content="Free llms.txt generator: build a llms.txt file for your website in about 30 seconds. Add your pages, generate the file, copy or download it. Paste-check an existing file, too. No signup, everything runs in your browser.">
 <link rel="canonical" href="https://llms-txt-generator-bice.vercel.app/">
 <link rel="describedby" href="/llms.txt">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 <meta property="og:title" content="llms.txt Generator — Free, No Signup">
 <meta property="og:description" content="Build a llms.txt file for your website in about 30 seconds. Free, no signup, runs entirely in your browser.">
 <meta property="og:type" content="website">
@@ -42,53 +46,131 @@
 }
 </script>
 <style>
-  :root { --ink:#1f2937; --muted:#6b7280; --line:#e5e7eb; --accent:#0f766e; --accent-dark:#0b5e57; --bg:#ffffff; --soft:#f8fafc; --warn:#b45309; --bad:#b91c1c; --good:#15803d; }
+  :root {
+    --bg:#101418;
+    --panel:#0C0F12;
+    --bar:#171D22;
+    --line:#232D33;
+    --mint:#34D399;
+    --amber:#FFB454;
+    --text:#D7DEE3;
+    --muted:#7A8A94;
+    --red:#FF5F57;
+    --yellow:#FEBC2E;
+    --green:#28C840;
+    --good:#34D399;
+    --warn:#FFB454;
+    --bad:#FF6B5E;
+  }
   * { box-sizing:border-box; }
-  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; color:var(--ink); background:var(--bg); line-height:1.6; }
-  .wrap { max-width:880px; margin:0 auto; padding:0 20px 64px; }
-  header { padding:48px 0 8px; }
-  h1 { font-size:2.1rem; line-height:1.2; margin:0 0 8px; letter-spacing:-0.02em; }
-  .tagline { font-size:1.1rem; color:var(--muted); margin:0 0 24px; }
-  .badge { display:inline-block; font-size:.8rem; font-weight:600; color:var(--accent-dark); background:#ccfbf1; border:1px solid #99f6e4; border-radius:999px; padding:2px 10px; margin-bottom:12px; }
-  h2 { font-size:1.35rem; margin:40px 0 8px; letter-spacing:-0.01em; }
-  h3 { font-size:1.05rem; margin:24px 0 6px; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; color:var(--text); background:var(--bg); line-height:1.6; font-size:15px; }
+  ::selection { background:var(--mint); color:var(--bg); }
+  a { color:var(--mint); }
+  a:hover { text-decoration:none; }
+  code { color:var(--mint); }
+  .wrap { max-width:960px; margin:0 auto; padding:0 20px 64px; }
+
+  /* Top nav */
+  .topnav { border-bottom:1px solid var(--line); background:var(--bg); }
+  .nav-inner { max-width:960px; margin:0 auto; padding:12px 20px; display:flex; align-items:center; justify-content:space-between; gap:16px; }
+  .brand { display:flex; align-items:center; gap:10px; text-decoration:none; }
+  .logo-box { width:34px; height:34px; border:1px solid var(--line); border-radius:6px; overflow:hidden; background:var(--panel); flex:0 0 auto; }
+  .logo-box img { display:block; width:100%; height:100%; object-fit:cover; }
+  .wordmark { font-weight:700; font-size:1rem; color:var(--text); }
+  .wordmark .prompt { color:var(--mint); }
+  .nav-links { display:flex; gap:20px; }
+  .nav-links a { color:var(--muted); text-decoration:none; font-size:.85rem; }
+  .nav-links a:hover { color:var(--mint); }
+
+  header { padding:40px 0 8px; }
+  .badge { display:inline-block; font-size:.8rem; color:var(--muted); margin-bottom:12px; }
+  .badge::before { content:"$ "; color:var(--mint); font-weight:700; }
+  h1 { font-size:2rem; line-height:1.25; margin:0 0 8px; font-weight:700; letter-spacing:-0.01em; }
+  .tagline { font-size:1rem; color:var(--muted); margin:0 0 8px; }
+  h2 { font-size:1.25rem; margin:40px 0 12px; font-weight:700; }
+  h2::before { content:"$ "; color:var(--mint); }
+  h3 { font-size:1rem; margin:20px 0 6px; font-weight:700; }
   p { margin:8px 0; }
   .muted { color:var(--muted); }
-  .card { border:1px solid var(--line); border-radius:12px; padding:20px; background:var(--soft); margin:16px 0; }
-  label { display:block; font-weight:600; font-size:.9rem; margin:14px 0 4px; }
+
+  /* Terminal window */
+  .term { border:1px solid var(--line); border-radius:6px; background:var(--panel); overflow:hidden; margin:16px 0; }
+  .term-bar { display:flex; align-items:center; gap:8px; padding:10px 14px; background:var(--bar); border-bottom:1px solid var(--line); }
+  .dot { width:12px; height:12px; border-radius:50%; flex:0 0 auto; }
+  .dot.red { background:var(--red); }
+  .dot.yellow { background:var(--yellow); }
+  .dot.green { background:var(--green); }
+  .term-title { flex:1; text-align:center; color:var(--muted); font-size:.8rem; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .term-body { padding:18px; }
+  .prompt-line { margin:0 0 4px; font-weight:700; color:var(--text); }
+  .prompt { color:var(--mint); font-weight:700; }
+  .cursor { color:var(--amber); animation:blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity:0; } }
+  @media (prefers-reduced-motion: reduce) {
+    .cursor { animation:none; }
+    html { scroll-behavior:auto; }
+  }
+  .term-grid { display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-top:14px; }
+  @media (max-width:720px){ .term-grid { grid-template-columns:1fr; } h1 { font-size:1.6rem; } }
+
+  label { display:block; font-weight:700; font-size:.85rem; margin:14px 0 4px; color:var(--text); }
   label span { font-weight:400; color:var(--muted); }
-  input[type=text], input[type=url], textarea { width:100%; padding:10px 12px; font:inherit; font-size:.95rem; border:1px solid #d1d5db; border-radius:8px; background:#fff; color:var(--ink); }
-  input:focus, textarea:focus { outline:2px solid var(--accent); outline-offset:1px; border-color:var(--accent); }
-  textarea { min-height:120px; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.85rem; line-height:1.5; }
-  textarea#output { min-height:280px; background:#fff; }
-  .row-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
-  @media (max-width:640px){ .row-grid { grid-template-columns:1fr; } h1 { font-size:1.7rem; } }
-  table { width:100%; border-collapse:collapse; margin:8px 0; }
+  input[type=text], input[type=url], textarea { width:100%; padding:10px 12px; font-family:inherit; font-size:.9rem; border:1px solid var(--line); border-radius:6px; background:var(--bg); color:var(--text); }
+  input:focus, textarea:focus { outline:2px solid var(--mint); outline-offset:0; border-color:var(--mint); }
+  input::placeholder, textarea::placeholder { color:var(--muted); }
+  textarea { min-height:120px; font-size:.85rem; line-height:1.5; resize:vertical; }
+  .table-scroll { overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; margin:8px 0; min-width:520px; }
   th, td { text-align:left; padding:6px 8px 6px 0; vertical-align:top; }
-  th { font-size:.85rem; color:var(--muted); font-weight:600; }
-  .link-row input { padding:8px 10px; font-size:.9rem; }
-  .btn { display:inline-block; font:inherit; font-weight:600; font-size:.95rem; padding:10px 18px; border-radius:8px; border:1px solid var(--accent); background:var(--accent); color:#fff; cursor:pointer; margin:6px 8px 6px 0; }
-  .btn:hover { background:var(--accent-dark); }
-  .btn.secondary { background:#fff; color:var(--accent-dark); }
-  .btn.secondary:hover { background:#f0fdfa; }
-  .btn.small { padding:6px 12px; font-size:.85rem; }
-  .btn:disabled { opacity:.55; cursor:default; }
+  th { font-size:.8rem; color:var(--muted); font-weight:700; }
+  .link-row input { padding:8px 10px; font-size:.85rem; }
+
+  /* Output code box with line numbers */
+  .codebox { display:flex; border:1px solid var(--line); border-radius:6px; overflow:hidden; background:var(--bg); }
+  .gutter { flex:0 0 auto; min-width:2.4em; padding:12px 8px 12px 10px; text-align:right; color:var(--muted); font-size:.85rem; line-height:1.5; white-space:pre; overflow:hidden; user-select:none; border-right:1px solid var(--line); }
+  textarea#output { flex:1; min-height:280px; border:0; border-radius:0; padding:12px; background:transparent; color:var(--text); }
+  textarea#output:focus { outline:none; }
+  .codebox:focus-within { outline:2px solid var(--mint); outline-offset:0; }
+
+  .btn { display:inline-block; font-family:inherit; font-weight:700; font-size:.9rem; padding:10px 18px; border-radius:6px; border:1px solid var(--mint); background:var(--mint); color:var(--bg); cursor:pointer; margin:6px 8px 6px 0; }
+  .btn:hover { filter:brightness(1.1); }
+  .btn.secondary { background:transparent; color:var(--mint); }
+  .btn.secondary:hover { background:rgba(52,211,153,.08); filter:none; }
+  .btn.small { padding:6px 12px; font-size:.8rem; }
+  .btn:disabled { opacity:.45; cursor:default; }
+  .btn:focus-visible, a:focus-visible, summary:focus-visible { outline:2px solid var(--mint); outline-offset:2px; }
+
   .steps { counter-reset:step; list-style:none; padding:0; }
-  .steps li { counter-increment:step; margin:12px 0; padding-left:40px; position:relative; }
-  .steps li::before { content:counter(step); position:absolute; left:0; top:0; width:28px; height:28px; border-radius:50%; background:var(--accent); color:#fff; font-weight:700; text-align:center; line-height:28px; font-size:.9rem; }
+  .steps li { counter-increment:step; margin:14px 0; padding-left:44px; position:relative; }
+  .steps li::before { content:"0" counter(step); position:absolute; left:0; top:0; color:var(--mint); font-weight:700; font-size:.9rem; }
   .check { margin:6px 0; }
   .check .ok { color:var(--good); font-weight:700; }
   .check .warn { color:var(--warn); font-weight:700; }
   .check .fail { color:var(--bad); font-weight:700; }
-  details { border:1px solid var(--line); border-radius:8px; padding:12px 16px; margin:10px 0; background:#fff; }
-  details summary { font-weight:600; cursor:pointer; }
+  details { border:1px solid var(--line); border-radius:6px; padding:12px 16px; margin:10px 0; background:var(--panel); }
+  details summary { font-weight:700; cursor:pointer; }
+  details summary::before { content:"> "; color:var(--mint); }
   details p { color:var(--muted); }
-  footer { border-top:1px solid var(--line); margin-top:48px; padding-top:20px; color:var(--muted); font-size:.9rem; }
-  .stat { font-size:.9rem; color:var(--muted); margin:6px 0; }
+  footer { border-top:1px solid var(--line); margin-top:48px; padding-top:20px; color:var(--muted); font-size:.85rem; }
+  .stat { font-size:.85rem; color:var(--muted); margin:6px 0; }
 </style>
 </head>
 <body>
-<div class="wrap">
+<nav class="topnav">
+  <div class="nav-inner">
+    <a class="brand" href="#top">
+      <span class="logo-box"><img src="/assets/logo.png" alt="llms.txt Generator logo" width="34" height="34"></span>
+      <span class="wordmark"><span class="prompt">$</span> llms.txt</span>
+    </a>
+    <div class="nav-links">
+      <a href="#gen-h">Generator</a>
+      <a href="#check-h">Checker</a>
+      <a href="#faq-h">FAQ</a>
+    </div>
+  </div>
+</nav>
+<div class="wrap" id="top">
 <header>
   <span class="badge">Free &middot; No signup &middot; Runs in your browser</span>
   <h1>llms.txt Generator</h1>
@@ -98,50 +180,70 @@
 <main>
 <section aria-labelledby="gen-h">
   <h2 id="gen-h">Generate your llms.txt</h2>
-  <div class="card">
-    <label for="siteName">Site name</label>
-    <input type="text" id="siteName" placeholder="Example Bakery" autocomplete="off">
+  <div class="term">
+    <div class="term-bar"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="term-title">llms.txt — zsh</span></div>
+    <div class="term-body">
+      <p class="prompt-line"><span class="prompt">$</span> llms-txt-generator <span class="cursor">▋</span></p>
+      <div class="term-grid">
+        <div class="term-col">
+          <label for="siteName">Site name</label>
+          <input type="text" id="siteName" placeholder="Example Bakery" autocomplete="off">
 
-    <label for="siteDesc">One-line description <span>&mdash; a short summary of what the site is</span></label>
-    <input type="text" id="siteDesc" placeholder="A family-run bakery in Portland selling sourdough, pastries, and baking classes." autocomplete="off">
+          <label for="siteDesc">One-line description <span>&mdash; a short summary of what the site is</span></label>
+          <input type="text" id="siteDesc" placeholder="A family-run bakery in Portland selling sourdough, pastries, and baking classes." autocomplete="off">
 
-    <label for="homeUrl">Homepage URL</label>
-    <input type="url" id="homeUrl" placeholder="https://example-bakery.com/" autocomplete="off">
+          <label for="homeUrl">Homepage URL</label>
+          <input type="url" id="homeUrl" placeholder="https://example-bakery.com/" autocomplete="off">
 
-    <label for="baseUrl">Base URL <span>&mdash; optional, used to resolve relative links; defaults to your homepage</span></label>
-    <input type="url" id="baseUrl" placeholder="https://example-bakery.com/" autocomplete="off">
+          <label for="baseUrl">Base URL <span>&mdash; optional, used to resolve relative links; defaults to your homepage</span></label>
+          <input type="url" id="baseUrl" placeholder="https://example-bakery.com/" autocomplete="off">
 
-    <h3>Pages to include</h3>
-    <p class="muted" style="font-size:.9rem">Group pages under short headings such as About, Docs, or Guides. Each link gets a one-line note.</p>
-    <table>
-      <thead><tr><th style="width:18%">Section</th><th style="width:22%">Link title</th><th style="width:34%">URL</th><th>Note <span style="font-weight:400">(optional)</span></th><th></th></tr></thead>
-      <tbody id="linkRows"></tbody>
-    </table>
-    <button class="btn secondary small" id="addRow" type="button">+ Add a page</button>
-    <button class="btn secondary small" id="loadExample" type="button">Load example</button>
-    <div style="margin-top:16px">
-      <button class="btn" id="generate" type="button">Generate llms.txt</button>
+          <h3>Pages to include</h3>
+          <p class="muted" style="font-size:.9rem">Group pages under short headings such as About, Docs, or Guides. Each link gets a one-line note.</p>
+          <div class="table-scroll">
+          <table>
+            <thead><tr><th style="width:18%">Section</th><th style="width:22%">Link title</th><th style="width:34%">URL</th><th>Note <span style="font-weight:400">(optional)</span></th><th></th></tr></thead>
+            <tbody id="linkRows"></tbody>
+          </table>
+          </div>
+          <button class="btn secondary small" id="addRow" type="button">+ Add a page</button>
+          <button class="btn secondary small" id="loadExample" type="button">Load example</button>
+          <div style="margin-top:16px">
+            <button class="btn" id="generate" type="button">Generate llms.txt</button>
+          </div>
+        </div>
+        <div class="term-col">
+          <label for="output">Your llms.txt</label>
+          <div class="codebox">
+            <div class="gutter" id="outGutter" aria-hidden="true">1</div>
+            <textarea id="output" readonly placeholder="Your generated file will appear here."></textarea>
+          </div>
+          <p class="stat" id="outputStat"></p>
+          <div>
+            <button class="btn secondary" id="copyBtn" type="button" disabled>Copy</button>
+            <button class="btn secondary" id="downloadBtn" type="button" disabled>Download llms.txt</button>
+          </div>
+        </div>
+      </div>
     </div>
-  </div>
-
-  <label for="output">Your llms.txt</label>
-  <textarea id="output" readonly placeholder="Your generated file will appear here."></textarea>
-  <p class="stat" id="outputStat"></p>
-  <div>
-    <button class="btn secondary" id="copyBtn" type="button" disabled>Copy</button>
-    <button class="btn secondary" id="downloadBtn" type="button" disabled>Download llms.txt</button>
   </div>
 </section>
 
 <section aria-labelledby="check-h">
   <h2 id="check-h">Check an existing llms.txt</h2>
-  <p class="muted">Paste a llms.txt file below. It is checked in your browser only &mdash; nothing is uploaded or sent anywhere.</p>
-  <label for="pasteInput">Paste your llms.txt content</label>
-  <textarea id="pasteInput" placeholder="# Your Site&#10;&#10;> A short summary of your site.&#10;&#10;## Docs&#10;- [Getting started](https://example.com/docs/start): How to begin"></textarea>
-  <div>
-    <button class="btn" id="checkBtn" type="button">Check this file</button>
+  <div class="term">
+    <div class="term-bar"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="term-title">check — zsh</span></div>
+    <div class="term-body">
+      <p class="prompt-line"><span class="prompt">$</span> check-llms-txt <span class="cursor">▋</span></p>
+      <p class="muted">Paste a llms.txt file below. It is checked in your browser only &mdash; nothing is uploaded or sent anywhere.</p>
+      <label for="pasteInput">Paste your llms.txt content</label>
+      <textarea id="pasteInput" placeholder="# Your Site&#10;&#10;> A short summary of your site.&#10;&#10;## Docs&#10;- [Getting started](https://example.com/docs/start): How to begin"></textarea>
+      <div>
+        <button class="btn" id="checkBtn" type="button">Check this file</button>
+      </div>
+      <div id="checkResults" aria-live="polite"></div>
+    </div>
   </div>
-  <div id="checkResults" aria-live="polite"></div>
 </section>
 
 <section aria-labelledby="how-h">
@@ -296,6 +398,15 @@ var EXAMPLE = {
 /* DOM wiring — skipped when there is no document (e.g. Node tests). */
 if (typeof document !== "undefined" && document.getElementById) {
   var rowsEl = document.getElementById("linkRows");
+  var outEl = document.getElementById("output");
+  var gutterEl = document.getElementById("outGutter");
+  function syncLineNumbers() {
+    var n = outEl.value ? outEl.value.split("\n").length : 1;
+    var nums = [];
+    for (var i = 1; i <= n; i++) nums.push(i);
+    gutterEl.textContent = nums.join("\n");
+  }
+  outEl.addEventListener("scroll", function () { gutterEl.scrollTop = outEl.scrollTop; });
   function rowHtml(r) {
     return "<tr class=\"link-row\">" +
       "<td><input type=\"text\" data-f=\"section\" value=\"" + esc(r.section) + "\" placeholder=\"Docs\"></td>" +
@@ -366,6 +477,7 @@ if (typeof document !== "undefined" && document.getElementById) {
       document.getElementById("copyBtn").disabled = true;
       document.getElementById("downloadBtn").disabled = true;
     }
+    syncLineNumbers();
   });
   document.getElementById("copyBtn").addEventListener("click", function () {
     var out = document.getElementById("output");
@@ -409,6 +521,7 @@ if (typeof document !== "undefined" && document.getElementById) {
     { section: "Docs", title: "", url: "", note: "" },
     { section: "Guides", title: "", url: "", note: "" }
   ] });
+  syncLineNumbers();
 }
 </script>
 </body>
