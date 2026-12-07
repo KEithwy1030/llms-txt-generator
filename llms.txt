@@ -1,0 +1,9 @@
+# llms.txt Generator
+
+> Free llms.txt generator: build a llms.txt file for your website in about 30 seconds, no signup. Paste-check an existing file in your browser, nothing is uploaded.
+
+Base URL: https://llms-txt-generator.vercel.app/
+
+## Tool
+
+- [llms.txt Generator](https://llms-txt-generator.vercel.app/): Generate and check llms.txt files in your browser
