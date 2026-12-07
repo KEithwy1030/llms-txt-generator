@@ -237,7 +237,7 @@ Base URL: https://rosecitybakery.com/
           <p class="muted" id="outputPreview" style="font-size:.9rem">AI will see: your website name, one sentence about it, and the groups and links below.</p>
           <div class="thin-warn" id="thinWarning" hidden>
             <p style="margin:0 0 8px"><strong>Your file is too thin &mdash; it has no links yet.</strong> A file with no links does not help an AI find your pages. Add at least one real page link before you can download or copy the file. You can add a few pages above, or use the button below to add three empty groups to fill in.</p>
-            <button class="btn small" id="addGroupsBtn" type="button">Add three common groups (Menu / Visit / About)</button>
+            <button class="btn small" id="addGroupsBtn" type="button">Add three common groups (About / Services / Contact)</button>
             <p class="muted" style="font-size:.85rem;margin:8px 0 0">Only add pages that really exist on your website &mdash; don&rsquo;t publish links to pages that aren&rsquo;t there.</p>
           </div>
           <div class="codebox">
@@ -295,7 +295,7 @@ Base URL: https://rosecitybakery.com/
     <li><strong>Check it worked.</strong> After they upload it, open your homepage address followed by <code>/llms.txt</code> in your browser &mdash; you should see the file itself. If you see your homepage instead, the file is not in place yet.</li>
   </ol>
   <h3>If you manage the website yourself</h3>
-  <p>Upload the file with your hosting control panel&rsquo;s file manager into the main folder &mdash; the folder that holds your homepage. Whenever you add or remove important pages, come back here, regenerate the file, and upload it again.</p>
+  <p>Upload the file with your hosting control panel&rsquo;s file manager into the main folder &mdash; the folder that holds your homepage. You&rsquo;ll find the file manager in your hosting account&rsquo;s dashboard &mdash; look for &ldquo;File Manager&rdquo;. If you can&rsquo;t find it, send the file and the message in &ldquo;After you generate&rdquo; to the person who manages your website instead. Whenever you add or remove important pages, come back here, regenerate the file, and upload it again.</p>
   <p>Wix and Squarespace generally don&rsquo;t let you upload a file to the root folder. If you use one of them, use your host&rsquo;s file manager instead, or ask their support about llms.txt.</p>
 </section>
 
@@ -328,7 +328,7 @@ Base URL: https://rosecitybakery.com/
   </details>
   <details>
     <summary>Where do I put the generated file?</summary>
-    <p>Upload the file as llms.txt to the main folder of your website, so it is reachable at yoursite.com/llms.txt. If you do not manage the website yourself, send the file to the person who does &mdash; there is a ready-to-copy message in the &ldquo;After you generate&rdquo; section above. If you manage the site yourself, use your hosting file manager; some site builders do not allow files at the root &mdash; check their help pages for llms.txt support.</p>
+    <p>Upload the file as llms.txt to the main folder of your website, so it is reachable at yoursite.com/llms.txt. If you do not manage the website yourself, send the file to the person who does &mdash; there is a ready-to-copy message in the &ldquo;After you generate&rdquo; section above. If you manage the site yourself, use your hosting file manager &mdash; you&rsquo;ll find it in your hosting account&rsquo;s dashboard, under &ldquo;File Manager&rdquo;. If you can&rsquo;t find it, send the file to the person who manages the website instead. Some site builders do not allow files at the root &mdash; check their help pages for llms.txt support.</p>
   </details>
   <details>
     <summary>Will AI assistants actually read my llms.txt?</summary>
@@ -423,13 +423,13 @@ function validateLlmsTxt(text) {
   var checks = [];
   function add(status, msg) { checks.push({ status: status, message: msg }); }
   var h1s = lines.filter(function (l) { return l.trim().startsWith("# "); });
-  if (h1s.length === 0) add("fail", "No H1 found. A llms.txt file must start with an H1 holding the site or project name.");
-  else if (h1s.length === 1) add("ok", "H1 present: \u201c" + h1s[0].replace(/^#\s+/, "").trim() + "\u201d.");
-  else add("warn", h1s.length + " H1 headings found. Only one H1 is expected; extra H1s should be H2 sections.");
+  if (h1s.length === 0) add("fail", "No title found. The first line of the file should be your business or project name, starting with #, for example: # Rose City Bakery.");
+  else if (h1s.length === 1) add("ok", "Title found: \u201c" + h1s[0].replace(/^#\s+/, "").trim() + "\u201d.");
+  else add("warn", h1s.length + " titles found. Only one title is expected.");
   var hasQuote = lines.some(function (l) { return l.trim().startsWith(">"); });
-  add(hasQuote ? "ok" : "warn", hasQuote ? "Summary blockquote present." : "No blockquote summary. Add a short \u201c> ...\u201d summary under the H1.");
+  add(hasQuote ? "ok" : "warn", hasQuote ? "Intro sentence found." : "No intro sentence yet. Add one short sentence about your business under the title, starting the line with >, for example: > A small neighborhood bakery in Portland.");
   var h2s = lines.filter(function (l) { return l.trim().startsWith("## "); }).length;
-  add(h2s > 0 ? "ok" : "warn", h2s > 0 ? h2s + " section(s) (H2) found." : "No H2 sections. Group links under H2 headings such as About or Services.");
+  add(h2s > 0 ? "ok" : "warn", h2s > 0 ? "Found " + h2s + (h2s === 1 ? " group" : " groups") + " of links." : "No groups yet. Group your links under short headings like About or Services.");
   var groupByLine = {};
   var curGroup = "";
   lines.forEach(function (l, i) {
@@ -447,8 +447,9 @@ function validateLlmsTxt(text) {
     if (!m[2].trim()) emptyUrlLines.push(ln);
     else if (!/^[a-z][a-z0-9+.-]*:\/\//i.test(m[2].trim())) relative++;
   }
+  var hasBase = lines.some(function (l) { return /^Base URL:/i.test(l.trim()); });
   if (links.length === 0) add("fail", "No Markdown links found. A llms.txt file is a list of links to your pages.");
-  else add("ok", links.length + " link(s) found" + (relative ? ", " + relative + " relative (resolved against Base URL or the file URL)" : ", all absolute") + ".");
+  else add("ok", links.length + " link(s) found" + (relative ? ", " + relative + (hasBase ? " relative (resolved against the Base URL)" : " relative (no Base URL line to resolve them)") : ", all absolute") + ".");
   if (emptyTitleLines.length) add("fail", "Link" + (emptyTitleLines.length > 1 ? "s" : "") + " on " + lineList(emptyTitleLines) + (emptyTitleLines.length > 1 ? " have" : " has") + " no link text.");
   if (emptyUrlLines.length) add("fail", "Link" + (emptyUrlLines.length > 1 ? "s" : "") + " on " + lineList(emptyUrlLines) + (emptyUrlLines.length > 1 ? " have" : " has") + " no web address.");
   var seenUrls = {}, dupUrls = {};
@@ -698,7 +699,7 @@ if (typeof document !== "undefined" && document.getElementById) {
   document.getElementById("addGroupsBtn").addEventListener("click", function () {
     var existing = {};
     readRows().forEach(function (r) { var s = cleanText(r.section).toLowerCase(); if (s) existing[s] = true; });
-    ["Menu", "Visit", "About"].forEach(function (g) {
+    ["About", "Services", "Contact"].forEach(function (g) {
       if (!existing[g.toLowerCase()]) addRow({ section: g, title: "", url: "", note: "" });
     });
     renderReview();
@@ -802,16 +803,17 @@ if (typeof document !== "undefined" && document.getElementById) {
   });
   function plainCheck(msg) {
     var m;
-    if ((m = msg.match(/^No H1 found/))) return "No title found. The file should start with your business name.";
-    if ((m = msg.match(/^H1 present: \u201c(.*)\u201d\.$/))) return "Title found: \u201c" + m[1] + "\u201d.";
-    if ((m = msg.match(/^(\d+) H1 headings found/))) return m[1] + " titles found. Only one title is expected.";
-    if (msg === "Summary blockquote present.") return "Intro sentence found.";
-    if (/^No blockquote summary/.test(msg)) return "No intro sentence yet. Add one short sentence about your business under the title.";
-    if ((m = msg.match(/^(\d+) section\(s\) \(H2\) found\.$/))) return "Found " + m[1] + (m[1] === "1" ? " group" : " groups") + " of links.";
-    if (/^No H2 sections/.test(msg)) return "No groups yet. Group your links under short headings like About or Services.";
+    if ((m = msg.match(/^No title found/))) return msg;
+    if ((m = msg.match(/^Title found: \u201c(.*)\u201d\.$/))) return msg;
+    if ((m = msg.match(/^(\d+) titles found/))) return msg;
+    if (msg === "Intro sentence found.") return msg;
+    if (/^No intro sentence yet/.test(msg)) return msg;
+    if ((m = msg.match(/^Found (\d+) groups? of links\.$/))) return msg;
+    if (/^No groups yet/.test(msg)) return msg;
     if (/^No Markdown links found/.test(msg)) return "No links found. A llms.txt file is a list of links to your pages.";
     if ((m = msg.match(/^(\d+) link\(s\) found, all absolute\.$/))) return "Found " + m[1] + (m[1] === "1" ? " link." : " links.");
-    if ((m = msg.match(/^(\d+) link\(s\) found, (\d+) relative/))) return "Found " + m[1] + (m[1] === "1" ? " link (" : " links (") + m[2] + (m[2] === "1" ? " is a short link that uses" : " are short links that use") + " your homepage address).";
+    if ((m = msg.match(/^(\d+) link\(s\) found, (\d+) relative \(no Base URL line to resolve them\)\.$/))) return "Found " + m[1] + (m[1] === "1" ? " link (" : " links (") + m[2] + (m[2] === "1" ? " is a short link with no Base URL line to resolve it" : " are short links with no Base URL line to resolve them") + ").";
+    if ((m = msg.match(/^(\d+) link\(s\) found, (\d+) relative \(resolved against the Base URL\)\.$/))) return "Found " + m[1] + (m[1] === "1" ? " link (" : " links (") + m[2] + (m[2] === "1" ? " is a short link that uses" : " are short links that use") + " your homepage address).";
     if ((m = msg.match(/^(\d+) link\(s\) with an empty title\.$/))) return m[1] === "1" ? "1 link is missing link text." : m[1] + " links are missing link text.";
     if ((m = msg.match(/^(\d+) link\(s\) with an empty URL\.$/))) return m[1] === "1" ? "1 link is missing a web address." : m[1] + " links are missing a web address.";
     if ((m = msg.match(/^(\d+) duplicate link\(s\)/))) return "The same web address appears more than once. Keep each link once.";
@@ -833,7 +835,7 @@ if (typeof document !== "undefined" && document.getElementById) {
     var box = document.getElementById("checkResults");
     if (!text.trim()) { checkedPasteText = null; syncStep3(); box.innerHTML = "<p class=\"check\"><span class=\"fail\">Nothing pasted yet.</span> Paste a llms.txt file first.</p>"; return; }
     var r = validateLlmsTxt(text);
-    var label = r.verdict === "valid" ? "<span class=\"ok\">Format is correct.</span>"
+    var label = r.verdict === "valid" ? "<span class=\"ok\">Format is correct &mdash; but the links themselves aren&rsquo;t checked.</span>"
       : r.verdict === "valid with warnings" ? "<span class=\"warn\">Format is correct, with a few things to fix.</span>"
       : "<span class=\"fail\">Format doesn&rsquo;t pass yet.</span>";
     var caveat = r.verdict === "invalid"
