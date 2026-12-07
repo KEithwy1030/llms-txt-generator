@@ -205,7 +205,7 @@ Base URL: https://rosecitybakery.com/
 <main>
 <section aria-labelledby="gen-h">
   <h2 id="gen-h">Step 1 &mdash; Generate your llms.txt</h2>
-  <p class="thin-warn"><strong>Heads up:</strong> if your site is on Wix or Squarespace, you usually can&rsquo;t upload a file to the root folder, so this file may not work there. Check their help pages for llms.txt support before you fill this in. If your site is on WordPress, upload the file to the root folder with your hosting account&rsquo;s file manager, or add a file manager plugin from your WordPress dashboard. If you can&rsquo;t find it, send the file and the message in &ldquo;After you generate&rdquo; to the person who manages your website.</p>
+  <p class="thin-warn"><strong>Heads up:</strong> if your site is on Wix or Squarespace, you usually can&rsquo;t upload a file to the root folder, so this file may not work there. Check their help pages for llms.txt support before you fill this in. If your site is on WordPress, it depends how it was set up. If you installed WordPress on your own hosting account, upload the file to the root folder with your hosting account&rsquo;s file manager, or add a file manager plugin from your WordPress dashboard. If your site is a free site on WordPress.com, you can&rsquo;t upload files to the root folder or add plugins &mdash; send the file and the message in &ldquo;After you generate&rdquo; to the person who manages your website instead. If you can&rsquo;t find the file manager, send the file and the message to the person who manages your website.</p>
   <p class="muted">Three steps: <strong>1 Generate</strong> &rarr; <strong>2 Check</strong> &rarr; <strong>3 Download</strong>. Check before you download &mdash; the checker is right below. You need at least one page link &mdash; a file with no links can&rsquo;t be downloaded or copied.</p>
   <div class="term">
     <div class="term-bar"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="term-title">llms.txt</span></div>
@@ -296,7 +296,7 @@ Base URL: https://rosecitybakery.com/
   </ol>
   <h3>If you manage the website yourself</h3>
   <p>Upload the file with your hosting control panel&rsquo;s file manager into the main folder &mdash; the folder that holds your homepage. You&rsquo;ll find the file manager in your hosting account&rsquo;s dashboard &mdash; look for &ldquo;File Manager&rdquo;. If you can&rsquo;t find it, send the file and the message in &ldquo;After you generate&rdquo; to the person who manages your website instead. Whenever you add or remove important pages, come back here, regenerate the file, and upload it again.</p>
-  <p>Wix and Squarespace generally don&rsquo;t let you upload a file to the root folder. If you use one of them, use your host&rsquo;s file manager instead, or ask their support about llms.txt. On WordPress, use your hosting account&rsquo;s file manager to put the file in the root folder, or add a file manager plugin from your WordPress dashboard.</p>
+  <p>Wix and Squarespace generally don&rsquo;t let you upload a file to the root folder. If you use one of them, use your host&rsquo;s file manager instead, or ask their support about llms.txt. On WordPress, it depends how your site was set up. If you installed WordPress on your own hosting account, use your hosting account&rsquo;s file manager to put the file in the root folder, or add a file manager plugin from your WordPress dashboard. A free site on WordPress.com can&rsquo;t upload files to the root folder or add plugins &mdash; ask the person who manages your website to put the file there.</p>
 </section>
 
 <section aria-labelledby="how-h">
@@ -516,6 +516,18 @@ function validateLlmsTxt(text) {
       }
       else if (Math.max(ga.length, gb.length) >= 5 && lev(ga, gb) <= 2) add("warn", "Two groups look almost the same: \u201c" + groupNames[gi] + "\u201d and \u201c" + groupNames[gj] + "\u201d. They may be a typo \u2014 check the spelling.");
     }
+  }
+  var groupLinkCounts = {};
+  groupNames.forEach(function (n) { if (!(n in groupLinkCounts)) groupLinkCounts[n] = 0; });
+  links.forEach(function (m) {
+    var g = groupByLine[lineOf(m.index)] || "";
+    if (g && (g in groupLinkCounts)) groupLinkCounts[g]++;
+  });
+  var emptyGroups = Object.keys(groupLinkCounts).filter(function (n) { return groupLinkCounts[n] === 0; });
+  if (emptyGroups.length) {
+    var shownEg = emptyGroups.slice(0, 4).map(function (n) { return "\u201c" + n + "\u201d"; }).join(", ");
+    if (emptyGroups.length > 4) shownEg += ", and " + (emptyGroups.length - 4) + " more";
+    add("warn", "The " + (emptyGroups.length === 1 ? "group " : "groups ") + shownEg + (emptyGroups.length === 1 ? " has" : " have") + " no links yet \u2014 add a link or remove the group.");
   }
   var baseLines = lines.filter(function (l) { return /^Base URL:/i.test(l.trim()); });
   if (baseLines.length > 1) add("warn", baseLines.length + " Base URL lines found. Only one is expected.");
