@@ -80,7 +80,6 @@
   .wordmark .prompt { color:var(--mint); }
   .side-nav { display:flex; flex-direction:column; gap:2px; }
   .side-nav a { color:var(--muted); text-decoration:none; font-size:.9rem; padding:8px 10px; border-left:2px solid transparent; border-radius:0 6px 6px 0; }
-  .side-nav a::before { content:"$ "; color:var(--mint); }
   .side-nav a:hover { color:var(--mint); background:rgba(52,211,153,.06); border-left-color:var(--mint); }
   .side-note { margin-top:auto; font-size:.8rem; color:var(--muted); border-top:1px solid var(--line); padding-top:16px; }
   .main { flex:1; min-width:0; max-width:1240px; margin:0 auto; padding:0 28px 64px; }
@@ -97,11 +96,9 @@
 
   header { padding:40px 0 8px; }
   .badge { display:inline-block; font-size:.8rem; color:var(--muted); margin-bottom:12px; }
-  .badge::before { content:"$ "; color:var(--mint); font-weight:700; }
   h1 { font-size:2rem; line-height:1.25; margin:0 0 8px; font-weight:700; letter-spacing:-0.01em; }
   .tagline { font-size:1rem; color:var(--muted); margin:0 0 8px; }
   h2 { font-size:1.25rem; margin:40px 0 12px; font-weight:700; }
-  h2::before { content:"$ "; color:var(--mint); }
   h3 { font-size:1rem; margin:20px 0 6px; font-weight:700; }
   p { margin:8px 0; }
   .muted { color:var(--muted); }
@@ -115,10 +112,6 @@
   .dot.green { background:var(--green); }
   .term-title { flex:1; text-align:center; color:var(--muted); font-size:.8rem; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
   .term-body { padding:18px; }
-  .prompt-line { margin:0 0 4px; font-weight:700; color:var(--text); }
-  .prompt { color:var(--mint); font-weight:700; }
-  .cursor { color:var(--amber); animation:blink 1s steps(1) infinite; }
-  @keyframes blink { 50% { opacity:0; } }
   @media (prefers-reduced-motion: reduce) {
     .cursor { animation:none; }
     html { scroll-behavior:auto; }
@@ -132,12 +125,12 @@
   input:focus, textarea:focus { outline:2px solid var(--mint); outline-offset:0; border-color:var(--mint); }
   input::placeholder, textarea::placeholder { color:var(--muted); }
   textarea { min-height:120px; font-size:.85rem; line-height:1.5; resize:vertical; }
-  .table-scroll { overflow-x:auto; }
-  table { width:100%; border-collapse:collapse; margin:8px 0; }
-  th, td { text-align:left; padding:6px 8px 6px 0; vertical-align:top; }
-  th { font-size:.8rem; color:var(--muted); font-weight:700; }
-  .link-row input { padding:8px 10px; font-size:.85rem; }
-  .link-row textarea { padding:8px 10px; font-size:.85rem; resize:none; overflow:hidden; overflow-wrap:break-word; word-break:break-word; min-height:0; field-sizing:content; }
+  .page-card { border:1px solid var(--line); border-radius:6px; background:var(--panel); padding:14px 16px; margin:12px 0; }
+  .page-card label { margin:10px 0 4px; }
+  .page-card input[type=text], .page-card textarea { width:100%; }
+  .page-card textarea { overflow-wrap:break-word; word-break:normal; }
+  .card-head { display:flex; justify-content:space-between; align-items:center; }
+  .card-title { font-weight:700; font-size:.85rem; color:var(--muted); }
 
   /* Output code box with line numbers */
   .codebox { display:flex; border:1px solid var(--line); border-radius:6px; overflow:hidden; background:var(--bg); }
@@ -165,7 +158,6 @@
   #pasteInput { min-height:320px; }
   details { border:1px solid var(--line); border-radius:6px; padding:12px 16px; margin:10px 0; background:var(--panel); }
   details summary { font-weight:700; cursor:pointer; }
-  details summary::before { content:"> "; color:var(--mint); }
   details p { color:var(--muted); }
   footer { border-top:1px solid var(--line); margin-top:48px; padding-top:20px; color:var(--muted); font-size:.85rem; }
   .stat { font-size:.85rem; color:var(--muted); margin:6px 0; }
@@ -182,11 +174,12 @@
 <aside class="sidebar">
   <a class="brand" href="#top">
     <img src="/assets/icon.png" alt="llms.txt Generator logo" width="28" height="28">
-    <span class="wordmark"><span class="prompt">$</span> llms.txt</span>
+    <span class="wordmark">llms.txt</span>
   </a>
   <nav class="side-nav" aria-label="Sections">
     <a href="#gen-h">Generator</a>
     <a href="#check-h">Checker</a>
+    <a href="#download-h">Download</a>
     <a href="#spec">Spec</a>
     <a href="#faq-h">FAQ</a>
   </nav>
@@ -201,11 +194,11 @@
 
 <main>
 <section aria-labelledby="gen-h">
-  <h2 id="gen-h">Generate your llms.txt</h2>
+  <h2 id="gen-h">Step 1 &mdash; Generate your llms.txt</h2>
+  <p class="muted">Three steps: <strong>1 Generate</strong> &rarr; <strong>2 Check</strong> &rarr; <strong>3 Download</strong>. Check before you download &mdash; the checker is right below. You need at least one page link &mdash; a file with no links can&rsquo;t be downloaded or copied.</p>
   <div class="term">
-    <div class="term-bar"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="term-title">llms.txt — zsh</span></div>
+    <div class="term-bar"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="term-title">llms.txt</span></div>
     <div class="term-body">
-      <p class="prompt-line"><span class="prompt">$</span> llms-txt-generator <span class="cursor">▋</span></p>
       <div class="term-grid">
         <div class="term-col">
           <label for="siteName">Site name</label>
@@ -214,20 +207,11 @@
           <label for="siteDesc">One-line description <span>&mdash; a short summary of what the site is</span></label>
           <input type="text" id="siteDesc" placeholder="A one-line summary of your website" autocomplete="off">
 
-          <label for="homeUrl">Homepage URL</label>
-          <input type="url" id="homeUrl" placeholder="https://example.com/" autocomplete="off">
-
-          <label for="baseUrl">Homepage address <span>&mdash; optional. Leave it blank and the homepage address above is used instead. It is only used to complete short links like /about.</span></label>
-          <input type="url" id="baseUrl" placeholder="https://example.com/" autocomplete="off">
+          <label for="homeUrl">Homepage URL <span>&mdash; also used as the &lsquo;Base URL&rsquo; line in the file, to complete short links like /about.</span></label>
 
           <h3>Pages to include</h3>
           <p class="muted" style="font-size:.9rem">Group pages under short headings &mdash; the names are up to you, and one group is fine. Each link gets a one-line note saying what the page is for.</p>
-          <div class="table-scroll">
-          <table>
-            <thead><tr><th style="width:12%">Group name</th><th style="width:16%">Link text</th><th style="width:40%">URL</th><th style="width:24%">Note <span style="font-weight:400">(optional, but recommended)</span></th><th></th></tr></thead>
-            <tbody id="linkRows"></tbody>
-          </table>
-          </div>
+          <div id="linkRows"></div>
           <datalist id="groupList"></datalist>
           <button class="btn secondary small" id="addRow" type="button">+ Add a page</button>
           <button class="btn secondary small" id="loadExample" type="button">Load example</button>
@@ -249,48 +233,58 @@
             <textarea id="output" readonly placeholder="Your generated file will appear here."></textarea>
           </div>
           <p class="stat" id="outputStat"></p>
-          <div>
-            <button class="btn secondary" id="copyBtn" type="button" disabled>Copy</button>
-            <button class="btn secondary" id="downloadBtn" type="button" disabled>Download llms.txt</button>
-          </div>
-          <p class="muted" id="downloadNote" style="font-size:.9rem" hidden>Downloaded! Next step: send the file to the person who manages your website &mdash; see &ldquo;After you generate&rdquo; below.</p>
+          <div id="outputLinks"></div>
         </div>
       </div>
     </div>
   </div>
 </section>
 
+<section aria-labelledby="check-h">
+  <h2 id="check-h">Step 2 &mdash; Check the file</h2>
+  <div class="term">
+    <div class="term-bar"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="term-title">Checker</span></div>
+    <div class="term-body">
+      <p class="muted">Paste a llms.txt file below. It is checked in your browser only &mdash; nothing is uploaded or sent anywhere.</p>
+      <p class="muted"><strong>This only checks the format.</strong> It does not open your pages or check whether the links really exist.</p>
+      <label for="pasteInput">Paste your llms.txt content</label>
+      <textarea id="pasteInput" placeholder="Paste your llms.txt file here."></textarea>
+      <div>
+        <button class="btn" id="checkBtn" type="button">Check this file</button>
+        <button class="btn secondary" id="checkGeneratedBtn" type="button" disabled>Check the file I just generated</button>
+        <button class="btn secondary" id="clearPaste" type="button">Clear</button>
+        <button class="btn secondary" id="loadPasteExample" type="button">Load example</button>
+      </div>
+      <div id="checkResults" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="download-h">
+  <h2 id="download-h">Step 3 &mdash; Download your file</h2>
+  <p class="muted">Only download after Step 2 says the format is correct. The buttons stay greyed out until your file has at least one link.</p>
+  <div>
+    <button class="btn secondary" id="copyBtn" type="button" disabled>Copy</button>
+    <button class="btn secondary" id="downloadBtn" type="button" disabled>Download llms.txt</button>
+  </div>
+  <p class="muted" id="downloadNote" style="font-size:.9rem" hidden>Downloaded! Next step: send the file to the person who manages your website &mdash; see &ldquo;After you generate&rdquo; below.</p>
+</section>
+
 <section aria-labelledby="after-h">
   <h2 id="after-h">After you generate</h2>
+  <h3>If someone else manages your website</h3>
   <ol class="steps">
-    <li><strong>Download the file.</strong> Use the Download button above. The file is called <code>llms.txt</code>.</li>
-    <li><strong>Send it to the person who manages your website.</strong> Copy the message below and send it to them with the file attached.
+    <li><strong>Send them the file.</strong> Copy the message below and send it to them with the downloaded file attached.
       <div style="margin-top:8px">
         <textarea id="handoffMsg" readonly rows="4">Hi — could you please upload the attached file as llms.txt to the main folder of our website, so it opens at yoursite.com/llms.txt? Thanks!</textarea>
         <div><button class="btn secondary small" id="copyHandoff" type="button">Copy this message</button></div>
       </div>
     </li>
     <li><strong>Check it worked.</strong> After they upload it, open your homepage address followed by <code>/llms.txt</code> in your browser &mdash; you should see the file itself. If you see your homepage instead, the file is not in place yet.</li>
-    <li><strong>If you manage the website yourself.</strong> Upload the file with your hosting control panel&rsquo;s file manager (or your site builder&rsquo;s file upload) into the main folder &mdash; the folder that holds your homepage. Some site builders (for example Wix or Squarespace) don&rsquo;t let you place a file at the root: check their help pages for llms.txt support, or use their built-in llms.txt option if they have one. Whenever you add or remove important pages, come back here, regenerate the file, and upload it again.</li>
   </ol>
-</section>
-
-<section aria-labelledby="check-h">
-  <h2 id="check-h">Check an existing llms.txt</h2>
-  <div class="term">
-    <div class="term-bar"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="term-title">check — zsh</span></div>
-    <div class="term-body">
-      <p class="prompt-line"><span class="prompt">$</span> check-llms-txt <span class="cursor">▋</span></p>
-      <p class="muted">Paste a llms.txt file below. It is checked in your browser only &mdash; nothing is uploaded or sent anywhere.</p>
-      <div id="checkResults" aria-live="polite"></div>
-      <label for="pasteInput">Paste your llms.txt content</label>
-      <textarea id="pasteInput" placeholder="# Example Site&#10;&#10;> An example website with a few pages.&#10;&#10;## About&#10;- [Our story](https://example.com/about): How it started"></textarea>
-      <div>
-        <button class="btn" id="checkBtn" type="button">Check this file</button>
-        <button class="btn secondary" id="checkGeneratedBtn" type="button" disabled>Check the file I just generated</button>
-      </div>
-    </div>
-  </div>
+  <h3>If you manage the website yourself</h3>
+  <p>Upload the file with your hosting control panel&rsquo;s file manager into the main folder &mdash; the folder that holds your homepage. Whenever you add or remove important pages, come back here, regenerate the file, and upload it again.</p>
+  <p>Wix and Squarespace generally don&rsquo;t let you upload a file to the root folder. If you use one of them, use your host&rsquo;s file manager instead, or ask their support about llms.txt.</p>
 </section>
 
 <section aria-labelledby="how-h">
@@ -298,7 +292,7 @@
   <ol class="steps">
     <li><strong>Describe your site.</strong> Name, one-line summary, and homepage address. That becomes the title line and the short intro at the top of the file.</li>
     <li><strong>Add your pages.</strong> List the pages an AI agent actually needs, grouped under short headings, each with a one-line note.</li>
-    <li><strong>Generate, copy, upload.</strong> Copy the file or download it, then upload it as <code>llms.txt</code> to the main folder of your website so it is reachable at <code>yoursite.com/llms.txt</code>.</li>
+    <li><strong>Generate, check, download, upload.</strong> Generate the file, check it, download it, then upload it as <code>llms.txt</code> to the main folder of your website so it is reachable at <code>yoursite.com/llms.txt</code>.</li>
   </ol>
 </section>
 
@@ -308,7 +302,7 @@
   <ol class="steps">
     <li><strong>Title.</strong> The first line is your site or business name.</li>
     <li><strong>Intro.</strong> One or two short sentences saying what the site is.</li>
-    <li><strong>Homepage address (optional).</strong> A line in this exact form &mdash; <code>Base URL: https://example.com/</code> &mdash; telling AI where your homepage is, so short links like <code>/about</code> can be completed. The line is optional: leave it out and short links are read against the address the file itself was fetched from. This is the standard form from llmstxt.org (v2.1).</li>
+    <li><strong>Homepage address.</strong> A line in this exact form &mdash; <code>Base URL: https://example.com/</code> &mdash; telling AI where your homepage is, so short links like <code>/about</code> can be completed. It comes from the Homepage URL you enter above. The line is optional in the standard: leave it out and short links are read against the address the file itself was fetched from. This is the standard form from llmstxt.org (v2.1).</li>
     <li><strong>Groups of links.</strong> Your pages sorted into groups (for example About, Services, Contact), each link with a one-line note saying what the page is for.</li>
   </ol>
   <p class="muted">Keep it short &mdash; a few dozen lines and a handful of links is typical. The full technical description of the format is at <a href="https://llmstxt.org/">llmstxt.org</a>.</p>
@@ -424,42 +418,67 @@ function validateLlmsTxt(text) {
   add(hasQuote ? "ok" : "warn", hasQuote ? "Summary blockquote present." : "No blockquote summary. Add a short \u201c> ...\u201d summary under the H1.");
   var h2s = lines.filter(function (l) { return l.trim().startsWith("## "); }).length;
   add(h2s > 0 ? "ok" : "warn", h2s > 0 ? h2s + " section(s) (H2) found." : "No H2 sections. Group links under H2 headings such as About or Services.");
-  var linkRe = /\[([^\]]*)\]\(([^)]*)\)/g, m, links = [], emptyTitle = 0, emptyUrl = 0, relative = 0;
+  var groupByLine = {};
+  var curGroup = "";
+  lines.forEach(function (l, i) {
+    var g = l.trim().match(/^##\s+(.*)$/);
+    if (g) curGroup = g[1].trim();
+    groupByLine[i + 1] = curGroup;
+  });
+  function lineOf(idx) { return raw.slice(0, idx).split("\n").length; }
+  function lineList(ns) { return ns.length === 1 ? "line " + ns[0] : "lines " + ns.join(", "); }
+  var linkRe = /\[([^\]]*)\]\(([^)]*)\)/g, m, links = [], emptyTitleLines = [], emptyUrlLines = [], relative = 0;
   while ((m = linkRe.exec(raw)) !== null) {
     links.push(m);
-    if (!m[1].trim()) emptyTitle++;
-    if (!m[2].trim()) emptyUrl++;
+    var ln = lineOf(m.index);
+    if (!m[1].trim()) emptyTitleLines.push(ln);
+    if (!m[2].trim()) emptyUrlLines.push(ln);
     else if (!/^[a-z][a-z0-9+.-]*:\/\//i.test(m[2].trim())) relative++;
   }
   if (links.length === 0) add("fail", "No Markdown links found. A llms.txt file is a list of links to your pages.");
   else add("ok", links.length + " link(s) found" + (relative ? ", " + relative + " relative (resolved against Base URL or the file URL)" : ", all absolute") + ".");
-  if (emptyTitle) add("fail", emptyTitle + " link(s) with an empty title.");
-  if (emptyUrl) add("fail", emptyUrl + " link(s) with an empty URL.");
-  var seenUrls = {}, dupUrls = 0;
+  if (emptyTitleLines.length) add("fail", "Link" + (emptyTitleLines.length > 1 ? "s" : "") + " on " + lineList(emptyTitleLines) + (emptyTitleLines.length > 1 ? " have" : " has") + " no link text.");
+  if (emptyUrlLines.length) add("fail", "Link" + (emptyUrlLines.length > 1 ? "s" : "") + " on " + lineList(emptyUrlLines) + (emptyUrlLines.length > 1 ? " have" : " has") + " no web address.");
+  var seenUrls = {}, dupUrls = {};
   links.forEach(function (m) {
     var u = m[2].trim().toLowerCase();
     if (!u) return;
-    if (seenUrls[u]) dupUrls++;
+    if (seenUrls[u]) dupUrls[u] = (dupUrls[u] || 1) + 1;
     seenUrls[u] = true;
   });
-  if (dupUrls) add("warn", dupUrls + " duplicate link(s): the same web address appears more than once.");
-  var noNote = 0;
-  lines.forEach(function (l) {
-    if (/^- \[[^\]]*\]\([^)]*\)\s*$/.test(l.trim())) noNote++;
+  Object.keys(dupUrls).forEach(function (u) {
+    add("warn", "The web address " + u + " appears " + dupUrls[u] + " times. Keep each link once.");
   });
-  if (noNote) add("tip", noNote + " link(s) have no note. Add one short line after the link saying what the page is for.");
-  var exampleLinks = 0;
+  var noNote = [];
+  lines.forEach(function (l, i) {
+    if (/^- \[[^\]]*\]\([^)]*\)\s*$/.test(l.trim())) noNote.push({ line: i + 1, group: groupByLine[i + 1] || "Pages" });
+  });
+  if (noNote.length) {
+    var shown = noNote.slice(0, 4).map(function (e) { return e.group + " (line " + e.line + ")"; }).join(", ");
+    if (noNote.length > 4) shown += ", and " + (noNote.length - 4) + " more";
+    add("tip", noNote.length + " link(s) have no note: " + shown + ".");
+  }
+  var exampleLinks = [];
+  var seenExample = {};
   links.forEach(function (m) {
     var host = m[2].trim().replace(/^[a-z][a-z0-9+.-]*:\/\//i, "").split("/")[0].toLowerCase();
-    if (/(^|\.)example\.(com|org|net)$/.test(host)) exampleLinks++;
+    if (/(^|\.)example\.(com|org|net)$/.test(host) && !seenExample[m[2].trim().toLowerCase()]) {
+      seenExample[m[2].trim().toLowerCase()] = true;
+      exampleLinks.push(m[2].trim());
+    }
   });
-  if (exampleLinks) add("warn", exampleLinks + " link(s) point to example.com, example.org, or example.net. Those are placeholder addresses, not real pages — replace them with your own pages.");
-  var blankRun = 0, maxBlank = 0;
-  lines.forEach(function (l) {
-    if (!l.trim()) { blankRun++; if (blankRun > maxBlank) maxBlank = blankRun; }
-    else blankRun = 0;
+  exampleLinks.forEach(function (u) {
+    add("warn", u + " is a placeholder address (example.com), not a real page. Replace it with your own page.");
   });
-  if (maxBlank >= 3) add("warn", "The file has " + maxBlank + " blank lines in a row. Tidy it up — one blank line between sections is enough.");
+  var blankRun = 0, maxBlank = 0, maxBlankStart = 0, runStart = 0;
+  lines.forEach(function (l, i) {
+    if (!l.trim()) {
+      if (blankRun === 0) runStart = i + 1;
+      blankRun++;
+      if (blankRun > maxBlank) { maxBlank = blankRun; maxBlankStart = runStart; }
+    } else blankRun = 0;
+  });
+  if (maxBlank >= 3) add("warn", "The file has " + maxBlank + " blank lines in a row starting at line " + maxBlankStart + ". Tidy it up — one blank line between sections is enough.");
   var groupNames = lines.filter(function (l) { return l.trim().startsWith("## "); }).map(function (l) { return l.trim().replace(/^##\s+/, ""); });
   var normName = function (s) { return s.toLowerCase().replace(/\s+/g, " ").trim(); };
   for (var gi = 0; gi < groupNames.length; gi++) {
@@ -501,7 +520,6 @@ var EXAMPLE = {
   name: "Example Site",
   description: "An example website with a few pages.",
   homeUrl: "https://example.com/",
-  baseUrl: "https://example.com/",
   rows: [
     { section: "About", title: "Our story", url: "https://example.com/about", note: "How it started" },
     { section: "Services", title: "What we offer", url: "https://example.com/services", note: "What we do" },
@@ -524,25 +542,33 @@ if (typeof document !== "undefined" && document.getElementById) {
   }
   outEl.addEventListener("scroll", function () { gutterEl.scrollTop = outEl.scrollTop; });
   function rowHtml(r) {
-    return "<tr class=\"link-row\">" +
-      "<td><input type=\"text\" data-f=\"section\" list=\"groupList\" value=\"" + esc(r.section) + "\" placeholder=\"About\"></td>" +
-      "<td><input type=\"text\" data-f=\"title\" value=\"" + esc(r.title) + "\" placeholder=\"Our work\"></td>" +
-      "<td><textarea rows=\"2\" data-f=\"url\" placeholder=\"https://example.com/about\">" + esc(r.url) + "</textarea></td>" +
-      "<td><textarea rows=\"2\" data-f=\"note\" placeholder=\"Page summary\">" + esc(r.note) + "</textarea></td>" +
-      "<td><button type=\"button\" class=\"btn secondary small\" data-remove aria-label=\"Remove this page\">&times;</button></td></tr>";
+    return "<div class=\"page-card\">" +
+      "<div class=\"card-head\"><span class=\"card-title\">Page</span><button type=\"button\" class=\"btn secondary small\" data-remove aria-label=\"Remove this page\">Remove</button></div>" +
+      "<label>Group name<input type=\"text\" data-f=\"section\" list=\"groupList\" value=\"" + esc(r.section) + "\" placeholder=\"About\"></label>" +
+      "<label>Link text<input type=\"text\" data-f=\"title\" value=\"" + esc(r.title) + "\" placeholder=\"Our work\"></label>" +
+      "<label>URL<textarea rows=\"2\" data-f=\"url\" placeholder=\"https://example.com/about\">" + esc(r.url) + "</textarea></label>" +
+      "<label>Note <span style=\"font-weight:400\">(optional, but recommended)</span><textarea rows=\"2\" data-f=\"note\" placeholder=\"Page summary\">" + esc(r.note) + "</textarea></label>" +
+      "</div>";
   }
   function esc(s) {
     return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   }
+  function renumberCards() {
+    rowsEl.querySelectorAll(".page-card").forEach(function (card, i) {
+      var t = card.querySelector(".card-title");
+      if (t) t.textContent = "Page " + (i + 1);
+    });
+  }
   function addRow(r) {
-    var tmp = document.createElement("tbody");
+    var tmp = document.createElement("div");
     tmp.innerHTML = rowHtml(r || { section: "", title: "", url: "", note: "" });
     rowsEl.appendChild(tmp.firstChild);
+    renumberCards();
   }
   function readRows() {
     var out = [];
-    rowsEl.querySelectorAll("tr").forEach(function (tr) {
-      var get = function (f) { var el = tr.querySelector("[data-f=\"" + f + "\"]"); return el ? el.value : ""; };
+    rowsEl.querySelectorAll(".page-card").forEach(function (card) {
+      var get = function (f) { var el = card.querySelector("[data-f=\"" + f + "\"]"); return el ? el.value : ""; };
       out.push({ section: get("section"), title: get("title"), url: get("url"), note: get("note") });
     });
     return out;
@@ -552,7 +578,6 @@ if (typeof document !== "undefined" && document.getElementById) {
       name: document.getElementById("siteName").value,
       description: document.getElementById("siteDesc").value,
       homeUrl: document.getElementById("homeUrl").value,
-      baseUrl: document.getElementById("baseUrl").value,
       rows: readRows()
     };
   }
@@ -560,7 +585,6 @@ if (typeof document !== "undefined" && document.getElementById) {
     document.getElementById("siteName").value = d.name || "";
     document.getElementById("siteDesc").value = d.description || "";
     document.getElementById("homeUrl").value = d.homeUrl || "";
-    document.getElementById("baseUrl").value = d.baseUrl || "";
     rowsEl.innerHTML = "";
     (d.rows || []).forEach(addRow);
     if (!d.rows || !d.rows.length) addRow();
@@ -587,9 +611,29 @@ if (typeof document !== "undefined" && document.getElementById) {
       var sec = cleanText(r.section) || "(no group yet)";
       var title = cleanText(r.title) || "(no link text yet)";
       var url = cleanText(r.url) || "(no web address yet)";
-      html += "<li>" + esc(sec) + " &mdash; " + esc(title) + " &mdash; " + esc(url) + "</li>";
+      var urlHtml = (/^https?:\/\//i.test(url)) ? "<a href=\"" + esc(url) + "\" target=\"_blank\" rel=\"noopener\">" + esc(url) + "</a>" : esc(url);
+      html += "<li>" + esc(sec) + " &mdash; " + esc(title) + " &mdash; " + urlHtml + "</li>";
     });
     box.innerHTML = html + "</ul>";
+  }
+  function renderOutputLinks(text) {
+    var box = document.getElementById("outputLinks");
+    if (!box) return;
+    var home = cleanText(document.getElementById("homeUrl").value).replace(/\/+$/, "");
+    var html = "";
+    String(text || "").split(/\r?\n/).forEach(function (l) {
+      var t = l.trim();
+      var h = t.match(/^##\s+(.*)$/);
+      var m = t.match(/^-\s*\[([^\]]*)\]\(([^)]*)\)/);
+      if (h) html += "<p style=\"margin:10px 0 2px\"><strong>" + esc(h[1]) + "</strong></p>";
+      else if (m) {
+        var u = m[2].trim();
+        var href = u;
+        if (!/^[a-z][a-z0-9+.-]*:\/\//i.test(u) && home) href = home + (u.charAt(0) === "/" ? u : "/" + u);
+        html += "<p style=\"margin:2px 0 2px 12px\">\u2013 <a href=\"" + esc(href) + "\" target=\"_blank\" rel=\"noopener\">" + esc(m[1].trim() || u) + "</a></p>";
+      }
+    });
+    box.innerHTML = html ? "<p style=\"margin:14px 0 4px\"><strong>Click each link to check it opens:</strong></p>" + html : "";
   }
   function updateHandoff() {
     var home = cleanText(document.getElementById("homeUrl").value).replace(/\/+$/, "");
@@ -598,9 +642,10 @@ if (typeof document !== "undefined" && document.getElementById) {
   }
   rowsEl.addEventListener("click", function (e) {
     if (e.target && e.target.hasAttribute("data-remove")) {
-      var tr = e.target.closest("tr");
-      if (tr) tr.remove();
-      if (!rowsEl.querySelectorAll("tr").length) addRow();
+      var card = e.target.closest(".page-card");
+      if (card) card.remove();
+      if (!rowsEl.querySelectorAll(".page-card").length) addRow();
+      renumberCards();
       renderReview();
       scheduleRegenerate();
     }
@@ -613,10 +658,13 @@ if (typeof document !== "undefined" && document.getElementById) {
     document.getElementById("generate").click();
   });
   document.getElementById("addGroupsBtn").addEventListener("click", function () {
-    addRow({ section: "Menu", title: "", url: "", note: "" });
-    addRow({ section: "Visit", title: "", url: "", note: "" });
-    addRow({ section: "About", title: "", url: "", note: "" });
+    var existing = {};
+    readRows().forEach(function (r) { var s = cleanText(r.section).toLowerCase(); if (s) existing[s] = true; });
+    ["Menu", "Visit", "About"].forEach(function (g) {
+      if (!existing[g.toLowerCase()]) addRow({ section: g, title: "", url: "", note: "" });
+    });
     renderReview();
+    scheduleRegenerate();
   });
   document.getElementById("copyHandoff").addEventListener("click", function () {
     var msg = document.getElementById("handoffMsg");
@@ -644,9 +692,11 @@ if (typeof document !== "undefined" && document.getElementById) {
       var text = buildLlmsTxt(readForm());
       out.value = text;
       var v = validateLlmsTxt(text);
-      stat.textContent = v.lines + " lines · " + v.bytes + " bytes · " + v.links + " links · " + v.sections + " sections";
+      var size = v.bytes >= 1024 ? "about " + (Math.round(v.bytes / 102.4) / 10) + " KB" : "less than 1 KB";
+      stat.textContent = v.lines + " lines · " + size + " · " + v.links + " links · " + v.sections + " sections";
+      renderOutputLinks(text);
       var nm = cleanText(document.getElementById("siteName").value) || "your website";
-      document.getElementById("outputPreview").textContent = "AI will see: \u201c" + nm + "\u201d, one sentence about your website, and " + v.sections + " group(s) with " + v.links + " link(s).";
+      document.getElementById("outputPreview").textContent = "AI will see: \u201c" + nm + "\u201d, one sentence about your website, and " + v.sections + (v.sections === 1 ? " group" : " groups") + " with " + v.links + (v.links === 1 ? " link." : " links.");
       document.getElementById("thinWarning").hidden = !(v.links === 0 || v.sections === 0);
       document.getElementById("copyBtn").disabled = v.links === 0;
       document.getElementById("downloadBtn").disabled = v.links === 0;
@@ -657,6 +707,7 @@ if (typeof document !== "undefined" && document.getElementById) {
       }
     } catch (err) {
       out.value = "";
+      renderOutputLinks("");
       stat.textContent = silent ? "" : err.message;
       document.getElementById("thinWarning").hidden = true;
       document.getElementById("copyBtn").disabled = true;
@@ -707,15 +758,16 @@ if (typeof document !== "undefined" && document.getElementById) {
     if ((m = msg.match(/^(\d+) H1 headings found/))) return m[1] + " titles found. Only one title is expected.";
     if (msg === "Summary blockquote present.") return "Intro sentence found.";
     if (/^No blockquote summary/.test(msg)) return "No intro sentence yet. Add one short sentence about your business under the title.";
-    if ((m = msg.match(/^(\d+) section\(s\) \(H2\) found\.$/))) return "Found " + m[1] + " group(s) of links.";
+    if ((m = msg.match(/^(\d+) section\(s\) \(H2\) found\.$/))) return "Found " + m[1] + (m[1] === "1" ? " group" : " groups") + " of links.";
     if (/^No H2 sections/.test(msg)) return "No groups yet. Group your links under short headings like About or Services.";
     if (/^No Markdown links found/.test(msg)) return "No links found. A llms.txt file is a list of links to your pages.";
-    if ((m = msg.match(/^(\d+) link\(s\) found, all absolute\.$/))) return "Found " + m[1] + " link(s).";
-    if ((m = msg.match(/^(\d+) link\(s\) found, (\d+) relative/))) return "Found " + m[1] + " link(s) (" + m[2] + " are short links that use your homepage address).";
-    if ((m = msg.match(/^(\d+) link\(s\) with an empty title\.$/))) return m[1] + " link(s) are missing link text.";
-    if ((m = msg.match(/^(\d+) link\(s\) with an empty URL\.$/))) return m[1] + " link(s) are missing a web address.";
+    if ((m = msg.match(/^(\d+) link\(s\) found, all absolute\.$/))) return "Found " + m[1] + (m[1] === "1" ? " link." : " links.");
+    if ((m = msg.match(/^(\d+) link\(s\) found, (\d+) relative/))) return "Found " + m[1] + (m[1] === "1" ? " link (" : " links (") + m[2] + (m[2] === "1" ? " is a short link that uses" : " are short links that use") + " your homepage address).";
+    if ((m = msg.match(/^(\d+) link\(s\) with an empty title\.$/))) return m[1] === "1" ? "1 link is missing link text." : m[1] + " links are missing link text.";
+    if ((m = msg.match(/^(\d+) link\(s\) with an empty URL\.$/))) return m[1] === "1" ? "1 link is missing a web address." : m[1] + " links are missing a web address.";
     if ((m = msg.match(/^(\d+) duplicate link\(s\)/))) return "The same web address appears more than once. Keep each link once.";
-    if ((m = msg.match(/^(\d+) link\(s\) have no note\./))) return m[1] + " link(s) have no note saying what the page is for. A short note helps.";
+    if ((m = msg.match(/^(\d+) link\(s\) have no note: (.*)$/))) return (m[1] === "1" ? "1 link has no note: " : m[1] + " links have no note: ") + m[2] + " A short note helps AI understand the page.";
+    if ((m = msg.match(/^(\d+) link\(s\) have no note\./))) return m[1] === "1" ? "1 link has no note saying what the page is for. A short note helps." : m[1] + " links have no note saying what the page is for. A short note helps.";
     if ((m = msg.match(/^(\d+) link\(s\) point to example/))) return "Those are placeholder addresses, not real pages. Replace them with your own pages.";
     if (/^The file has \d+ blank lines in a row/.test(msg)) return "The file has a run of blank lines in a row. One blank line between sections is enough.";
     if ((m = msg.match(/^(\d+) Base URL lines found/))) return "More than one homepage address line. Only one is expected.";
@@ -729,26 +781,34 @@ if (typeof document !== "undefined" && document.getElementById) {
   function doCheck(scroll) {
     var text = document.getElementById("pasteInput").value;
     var box = document.getElementById("checkResults");
-    if (!text.trim()) { box.innerHTML = "<p class=\"check\"><span class=\"fail\">Empty.</span> Paste a llms.txt file first.</p>"; return; }
+    if (!text.trim()) { box.innerHTML = "<p class=\"check\"><span class=\"fail\">Nothing pasted yet.</span> Paste a llms.txt file first.</p>"; return; }
     var r = validateLlmsTxt(text);
-    var label = r.verdict === "valid" ? "<span class=\"ok\">Looks good.</span>"
-      : r.verdict === "valid with warnings" ? "<span class=\"warn\">Usable, with a few things to fix.</span>"
-      : "<span class=\"fail\">Not usable yet.</span>";
-    var html = "<p class=\"check\">" + label + " Found " + r.sections + " group(s) and " + r.links + " link(s).</p>";
+    var label = r.verdict === "valid" ? "<span class=\"ok\">Format is correct.</span>"
+      : r.verdict === "valid with warnings" ? "<span class=\"warn\">Format is correct, with a few things to fix.</span>"
+      : "<span class=\"fail\">Format doesn&rsquo;t pass yet.</span>";
+    var html = "<p class=\"check\"><strong>This check only looks at the format. It does not open your pages, so a mistyped link still passes &mdash; please click each link yourself to make sure it really exists.</strong></p>";
+    html += "<p class=\"check\">" + label + " Found " + r.sections + (r.sections === 1 ? " group" : " groups") + " and " + r.links + (r.links === 1 ? " link" : " links") + ".</p>";
+    if (r.verdict !== "invalid") html += "<p class=\"muted\" style=\"font-size:.85rem\">Format correct only means the structure is right &mdash; it doesn&rsquo;t mean the links open.</p>";
     r.checks.forEach(function (c) {
       var cls = c.status === "ok" ? "ok" : c.status === "warn" ? "warn" : c.status === "tip" ? "tip" : "fail";
       var mark = c.status === "ok" ? "Good" : c.status === "warn" ? "Heads up" : c.status === "tip" ? "Tip" : "Needs fixing";
       html += "<p class=\"check\"><span class=\"" + cls + "\">" + mark + ":</span> " + esc(plainCheck(c.message)) + "</p>";
     });
-    html += "<p class=\"muted\" style=\"font-size:.85rem\"><strong>This check only looks at the format. It does not open your pages, so a mistyped link still passes &mdash; please click each link yourself to make sure it really exists.</strong></p>";
     box.innerHTML = html;
     if (scroll) box.scrollIntoView({ block: "nearest" });
   }
   document.getElementById("checkBtn").addEventListener("click", function () { lastCheckWasGenerated = false; doCheck(true); });
-  fillForm({ name: "", description: "", homeUrl: "", baseUrl: "", rows: [
-    { section: "About", title: "", url: "", note: "" },
-    { section: "Services", title: "", url: "", note: "" },
-    { section: "Contact", title: "", url: "", note: "" }
+  document.getElementById("clearPaste").addEventListener("click", function () {
+    document.getElementById("pasteInput").value = "";
+    document.getElementById("checkResults").innerHTML = "";
+    lastCheckWasGenerated = false;
+  });
+  document.getElementById("loadPasteExample").addEventListener("click", function () {
+    document.getElementById("pasteInput").value = buildLlmsTxt(EXAMPLE);
+    lastCheckWasGenerated = false;
+  });
+  fillForm({ name: "", description: "", homeUrl: "", rows: [
+    { section: "", title: "", url: "", note: "" }
   ] });
   syncLineNumbers();
 }
