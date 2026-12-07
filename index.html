@@ -844,7 +844,7 @@ if (typeof document !== "undefined" && document.getElementById) {
     if ((m = msg.match(/^Found (\d+) groups? of links\.$/))) return msg;
     if (/^No groups yet/.test(msg)) return msg;
     if (/^No Markdown links found/.test(msg)) return "No links found. A llms.txt file is a list of links to your pages.";
-    if ((m = msg.match(/^(\d+) link\(s\) found, all absolute\.$/))) return "Found " + m[1] + (m[1] === "1" ? " link." : " links.");
+    if ((m = msg.match(/^(\d+) link\(s\) found, all absolute\.$/))) return "Found " + m[1] + (m[1] === "1" ? " link, all absolute." : " links, all absolute.");
     if ((m = msg.match(/^(\d+) link\(s\) found\.$/))) return "Found " + m[1] + (m[1] === "1" ? " link." : " links.");
     if ((m = msg.match(/^(\d+) link\(s\) found, (\d+) relative \(no Base URL line to resolve them\)\.$/))) return "Found " + m[1] + (m[1] === "1" ? " link (" : " links (") + m[2] + (m[2] === "1" ? " is a short link with no Base URL line to resolve it" : " are short links with no Base URL line to resolve them") + ").";
     if ((m = msg.match(/^(\d+) link\(s\) found, (\d+) relative \(resolved against the Base URL\)\.$/))) return "Found " + m[1] + (m[1] === "1" ? " link (" : " links (") + m[2] + (m[2] === "1" ? " is a short link that uses" : " are short links that use") + " your homepage address).";
