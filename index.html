@@ -28,18 +28,18 @@
       "url": "https://llms-txt-generator-bice.vercel.app/",
       "applicationCategory": "DeveloperApplication",
       "operatingSystem": "Any",
-      "description": "Free llms.txt generator: build a llms.txt file for your website in about 30 seconds, no signup. Everything runs in your browser.",
+      "description": "Free llms.txt generator: build a llms.txt file for your website, no signup. Everything runs in your browser.",
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
       "isAccessibleForFree": true
     },
     {
       "@type": "FAQPage",
       "mainEntity": [
-        { "@type": "Question", "name": "What is an llms.txt file?", "acceptedAnswer": { "@type": "Answer", "text": "An llms.txt file is a Markdown file placed at the root of a website (for example, yoursite.com/llms.txt). It gives AI systems a short, structured overview of the site: what it is, and links to the pages that matter, so an agent can find the right information without crawling every page. The format is described at llmstxt.org." } },
-        { "@type": "Question", "name": "Where do I put the generated file?", "acceptedAnswer": { "@type": "Answer", "text": "Upload the file as llms.txt at the root of your website, so it is reachable at yoursite.com/llms.txt. A file can also live at a subpath, such as yoursite.com/docs/llms.txt, where it covers the pages under that path." } },
+        { "@type": "Question", "name": "What is an llms.txt file?", "acceptedAnswer": { "@type": "Answer", "text": "An llms.txt file is a plain text file placed in the main folder of a website (for example, yoursite.com/llms.txt). It gives AI systems a short, structured overview of the site: what it is, and links to the pages that matter, so an agent can find the right information without crawling every page. The format is described at llmstxt.org." } },
+        { "@type": "Question", "name": "Where do I put the generated file?", "acceptedAnswer": { "@type": "Answer", "text": "Upload the file as llms.txt to the main folder of your website, so it is reachable at yoursite.com/llms.txt." } },
         { "@type": "Question", "name": "Will AI assistants actually read my llms.txt?", "acceptedAnswer": { "@type": "Answer", "text": "No guarantee. llms.txt is a proposal, not a standard every assistant follows. It is adopted by documentation platforms and by some AI labs for their own docs, and agents that look for it can use it. Think of it as a helpful signpost, not a promise of being cited or quoted." } },
         { "@type": "Question", "name": "Does anything I type leave my browser?", "acceptedAnswer": { "@type": "Answer", "text": "No. Generating and checking run entirely in your browser. Nothing you type is sent to a server." } },
-        { "@type": "Question", "name": "What should go in each section?", "acceptedAnswer": { "@type": "Answer", "text": "Group your links under short H2 headings such as Docs, Guides, or About. Each link gets a one-line note saying what the page is for. Keep the file short enough to fit in a model's context window and let the links carry the detail." } },
+        { "@type": "Question", "name": "What should go in each section?", "acceptedAnswer": { "@type": "Answer", "text": "Group your links under short group headings such as Menu, Visit, or About. Each link gets a one-line note saying what the page is for. Keep the file short and let the links carry the detail." } },
         { "@type": "Question", "name": "How long should an llms.txt file be?", "acceptedAnswer": { "@type": "Answer", "text": "Short. A few dozen lines and a handful of links is typical. If the file gets long, trim it to the pages an agent actually needs and link out for the rest." } }
       ]
     }
@@ -133,7 +133,7 @@
   input::placeholder, textarea::placeholder { color:var(--muted); }
   textarea { min-height:120px; font-size:.85rem; line-height:1.5; resize:vertical; }
   .table-scroll { overflow-x:auto; }
-  table { width:100%; border-collapse:collapse; margin:8px 0; min-width:520px; }
+  table { width:100%; border-collapse:collapse; margin:8px 0; min-width:640px; }
   th, td { text-align:left; padding:6px 8px 6px 0; vertical-align:top; }
   th { font-size:.8rem; color:var(--muted); font-weight:700; }
   .link-row input { padding:8px 10px; font-size:.85rem; }
@@ -166,6 +166,12 @@
   details p { color:var(--muted); }
   footer { border-top:1px solid var(--line); margin-top:48px; padding-top:20px; color:var(--muted); font-size:.85rem; }
   .stat { font-size:.85rem; color:var(--muted); margin:6px 0; }
+  .plain-box { border:1px solid var(--line); border-left:3px solid var(--mint); background:var(--panel); border-radius:6px; padding:12px 16px; margin:16px 0; }
+  .plain-box p { margin:0; }
+  .thin-warn { border:1px solid var(--amber); background:rgba(255,180,84,.08); border-radius:6px; padding:12px 16px; margin:12px 0; }
+  .review { font-size:.85rem; color:var(--muted); margin:10px 0; }
+  .review ul { margin:4px 0 0; padding-left:18px; }
+  .review li { margin:2px 0; }
 </style>
 </head>
 <body>
@@ -186,7 +192,8 @@
 <header>
   <span class="badge">Free &middot; No signup &middot; Runs in your browser</span>
   <h1>llms.txt Generator</h1>
-  <p class="tagline">Build a llms.txt file for your website in about 30 seconds. Fill in your site, add your pages, generate the file, and put it at yoursite.com/llms.txt.</p>
+  <p class="tagline">Build a llms.txt file for your website. Fill in your site, add your pages, generate the file, and put it at yoursite.com/llms.txt.</p>
+  <div class="plain-box"><p>This file is a short note you put on your website. It tells AI assistants what your business is and which of your pages matter most. Think of it as a suggestion, not a promise: <strong>not every AI reads this file, and having one does not guarantee an AI will mention your shop.</strong> It only gives the ones that do look a better chance of finding the right information.</p></div>
 </header>
 
 <main>
@@ -207,25 +214,31 @@
           <label for="homeUrl">Homepage URL</label>
           <input type="url" id="homeUrl" placeholder="https://example-bakery.com/" autocomplete="off">
 
-          <label for="baseUrl">Base URL <span>&mdash; optional, used to resolve relative links; defaults to your homepage</span></label>
+          <label for="baseUrl">Base URL <span>&mdash; optional. Leave it blank and your homepage is used. It is only used to complete short links like /menu.</span></label>
           <input type="url" id="baseUrl" placeholder="https://example-bakery.com/" autocomplete="off">
 
           <h3>Pages to include</h3>
-          <p class="muted" style="font-size:.9rem">Group pages under short headings such as About, Docs, or Guides. Each link gets a one-line note.</p>
+          <p class="muted" style="font-size:.9rem">Group pages under short headings such as Menu, Visit, or About. Each link gets a one-line note saying what the page is for.</p>
           <div class="table-scroll">
           <table>
-            <thead><tr><th style="width:14%">Section</th><th style="width:26%">Link title</th><th style="width:28%">URL</th><th>Note <span style="font-weight:400">(optional)</span></th><th></th></tr></thead>
+            <thead><tr><th style="width:16%">Group name</th><th style="width:22%">Link text</th><th style="width:30%">URL</th><th>Note <span style="font-weight:400">(optional)</span></th><th></th></tr></thead>
             <tbody id="linkRows"></tbody>
           </table>
           </div>
           <button class="btn secondary small" id="addRow" type="button">+ Add a page</button>
           <button class="btn secondary small" id="loadExample" type="button">Load example</button>
+          <div class="review" id="reviewList" aria-live="polite"></div>
           <div style="margin-top:16px">
             <button class="btn" id="generate" type="button">Generate llms.txt</button>
           </div>
         </div>
         <div class="term-col">
           <label for="output">Your llms.txt</label>
+          <p class="muted" id="outputPreview" style="font-size:.9rem">AI will see: your shop name, one sentence about it, and the groups and links below.</p>
+          <div class="thin-warn" id="thinWarning" hidden>
+            <p style="margin:0 0 8px"><strong>Your file is too thin &mdash; it has no links yet.</strong> A file with no links does not help an AI find your pages. Add a few pages above, or use the button below to add three common groups.</p>
+            <button class="btn small" id="addGroupsBtn" type="button">Add three common groups (Menu / Visit / About)</button>
+          </div>
           <div class="codebox">
             <div class="gutter" id="outGutter" aria-hidden="true">1</div>
             <textarea id="output" readonly placeholder="Your generated file will appear here."></textarea>
@@ -235,10 +248,25 @@
             <button class="btn secondary" id="copyBtn" type="button" disabled>Copy</button>
             <button class="btn secondary" id="downloadBtn" type="button" disabled>Download llms.txt</button>
           </div>
+          <p class="muted" id="downloadNote" style="font-size:.9rem" hidden>Downloaded! Next step: send the file to the person who manages your website &mdash; see &ldquo;After you generate&rdquo; below.</p>
         </div>
       </div>
     </div>
   </div>
+</section>
+
+<section aria-labelledby="after-h">
+  <h2 id="after-h">After you generate</h2>
+  <ol class="steps">
+    <li><strong>Download the file.</strong> Use the Download button above. The file is called <code>llms.txt</code>.</li>
+    <li><strong>Send it to the person who manages your website.</strong> Copy the message below and send it to them with the file attached.
+      <div style="margin-top:8px">
+        <textarea id="handoffMsg" readonly rows="4">Hi — could you please upload the attached file as llms.txt to the main folder of our website, so it opens at yoursite.com/llms.txt? Thanks!</textarea>
+        <div><button class="btn secondary small" id="copyHandoff" type="button">Copy this message</button></div>
+      </div>
+    </li>
+    <li><strong>Check it worked.</strong> After they upload it, open your homepage address followed by <code>/llms.txt</code> in your browser &mdash; you should see the file itself. If you see your homepage instead, the file is not in place yet.</li>
+  </ol>
 </section>
 
 <section aria-labelledby="check-h">
@@ -249,9 +277,10 @@
       <p class="prompt-line"><span class="prompt">$</span> check-llms-txt <span class="cursor">▋</span></p>
       <p class="muted">Paste a llms.txt file below. It is checked in your browser only &mdash; nothing is uploaded or sent anywhere.</p>
       <label for="pasteInput">Paste your llms.txt content</label>
-      <textarea id="pasteInput" placeholder="# Your Site&#10;&#10;> A short summary of your site.&#10;&#10;## Docs&#10;- [Getting started](https://example.com/docs/start): How to begin"></textarea>
+      <textarea id="pasteInput" placeholder="# Example Bakery&#10;&#10;> A family-run bakery in Portland.&#10;&#10;## Menu&#10;- [Our menu](https://example-bakery.com/menu): What is baking this week"></textarea>
       <div>
         <button class="btn" id="checkBtn" type="button">Check this file</button>
+        <button class="btn secondary" id="checkGeneratedBtn" type="button" disabled>Check the file I just generated</button>
       </div>
       <div id="checkResults" aria-live="polite"></div>
     </div>
@@ -261,21 +290,33 @@
 <section aria-labelledby="how-h">
   <h2 id="how-h">How it works</h2>
   <ol class="steps">
-    <li><strong>Describe your site.</strong> Name, one-line summary, and homepage address. That becomes the H1 and the blockquote at the top of the file.</li>
+    <li><strong>Describe your site.</strong> Name, one-line summary, and homepage address. That becomes the title line and the short intro at the top of the file.</li>
     <li><strong>Add your pages.</strong> List the pages an AI agent actually needs, grouped under short headings, each with a one-line note.</li>
-    <li><strong>Generate, copy, upload.</strong> Copy the file or download it, then upload it as <code>llms.txt</code> at the root of your website so it is reachable at <code>yoursite.com/llms.txt</code>.</li>
+    <li><strong>Generate, copy, upload.</strong> Copy the file or download it, then upload it as <code>llms.txt</code> to the main folder of your website so it is reachable at <code>yoursite.com/llms.txt</code>.</li>
   </ol>
+</section>
+
+<section aria-labelledby="spec-h">
+  <h2 id="spec-h">The format, in plain words (Spec)</h2>
+  <p>A llms.txt file is a short plain text file with four parts:</p>
+  <ol class="steps">
+    <li><strong>Title.</strong> The first line is your site or business name.</li>
+    <li><strong>Intro.</strong> One or two short sentences saying what the site is.</li>
+    <li><strong>Homepage address (optional).</strong> A line telling AI where your homepage is, so short links like <code>/menu</code> can be completed.</li>
+    <li><strong>Groups of links.</strong> Your pages sorted into groups (for example Menu, Visit, About), each link with a one-line note saying what the page is for.</li>
+  </ol>
+  <p class="muted">Keep it short &mdash; a few dozen lines and a handful of links is typical. The full technical description of the format is at <a href="https://llmstxt.org/">llmstxt.org</a>.</p>
 </section>
 
 <section aria-labelledby="faq-h">
   <h2 id="faq-h">Frequently asked questions</h2>
   <details>
     <summary>What is an llms.txt file?</summary>
-    <p>An llms.txt file is a Markdown file placed at the root of a website (for example, yoursite.com/llms.txt). It gives AI systems a short, structured overview of the site: what it is, and links to the pages that matter, so an agent can find the right information without crawling every page. The format is described at llmstxt.org.</p>
+    <p>An llms.txt file is a plain text file placed in the main folder of a website (for example, yoursite.com/llms.txt). It gives AI systems a short, structured overview of the site: what it is, and links to the pages that matter, so an agent can find the right information without crawling every page. The format is described at llmstxt.org.</p>
   </details>
   <details>
     <summary>Where do I put the generated file?</summary>
-    <p>Upload the file as llms.txt at the root of your website, so it is reachable at yoursite.com/llms.txt. A file can also live at a subpath, such as yoursite.com/docs/llms.txt, where it covers the pages under that path.</p>
+    <p>Upload the file as llms.txt to the main folder of your website, so it is reachable at yoursite.com/llms.txt. If you do not manage the website yourself, send the file to the person who does &mdash; there is a ready-to-copy message in the &ldquo;After you generate&rdquo; section above.</p>
   </details>
   <details>
     <summary>Will AI assistants actually read my llms.txt?</summary>
@@ -287,7 +328,7 @@
   </details>
   <details>
     <summary>What should go in each section?</summary>
-    <p>Group your links under short H2 headings such as Docs, Guides, or About. Each link gets a one-line note saying what the page is for. Keep the file short enough to fit in a model's context window and let the links carry the detail.</p>
+    <p>Group your links under short group headings such as Menu, Visit, or About. Each link gets a one-line note saying what the page is for. Keep the file short &mdash; a few dozen lines is plenty &mdash; and let the links carry the detail.</p>
   </details>
   <details>
     <summary>How long should an llms.txt file be?</summary>
@@ -296,8 +337,8 @@
 </section>
 </main>
 
-<footer id="spec">
-  <p>llms.txt Generator &mdash; free, no signup, no tracking. The llms.txt format is described at <a href="https://llmstxt.org/">llmstxt.org</a>. This tool generates files following that format (v2.1): an H1 with the site name, a blockquote summary, an optional Base URL line, and H2 sections with Markdown link lists.</p>
+<footer>
+  <p>llms.txt Generator &mdash; free, no signup, no tracking. The llms.txt format is described at <a href="https://llmstxt.org/">llmstxt.org</a>. This tool generates files following that format: a title with your site name, a short intro, an optional homepage address line, and groups of links.</p>
 </footer>
 </div>
 </div>
@@ -422,9 +463,9 @@ if (typeof document !== "undefined" && document.getElementById) {
   outEl.addEventListener("scroll", function () { gutterEl.scrollTop = outEl.scrollTop; });
   function rowHtml(r) {
     return "<tr class=\"link-row\">" +
-      "<td><input type=\"text\" data-f=\"section\" value=\"" + esc(r.section) + "\" placeholder=\"Docs\"></td>" +
-      "<td><input type=\"text\" data-f=\"title\" value=\"" + esc(r.title) + "\" placeholder=\"Getting started\"></td>" +
-      "<td><input type=\"url\" data-f=\"url\" value=\"" + esc(r.url) + "\" placeholder=\"https://example.com/page\"></td>" +
+      "<td><input type=\"text\" data-f=\"section\" value=\"" + esc(r.section) + "\" placeholder=\"Menu\"></td>" +
+      "<td><input type=\"text\" data-f=\"title\" value=\"" + esc(r.title) + "\" placeholder=\"Our menu\"></td>" +
+      "<td><input type=\"url\" data-f=\"url\" value=\"" + esc(r.url) + "\" placeholder=\"https://example-bakery.com/menu\"></td>" +
       "<td><input type=\"text\" data-f=\"note\" value=\"" + esc(r.note) + "\" placeholder=\"Page summary\"></td>" +
       "<td><button type=\"button\" class=\"btn secondary small\" data-remove aria-label=\"Remove this page\">&times;</button></td></tr>";
   }
@@ -461,18 +502,66 @@ if (typeof document !== "undefined" && document.getElementById) {
     rowsEl.innerHTML = "";
     (d.rows || []).forEach(addRow);
     if (!d.rows || !d.rows.length) addRow();
+    renderReview();
+    updateHandoff();
+  }
+  function renderReview() {
+    var box = document.getElementById("reviewList");
+    var rows = readRows().filter(function (r) { return cleanText(r.title) || cleanText(r.url) || cleanText(r.section); });
+    if (!rows.length) { box.innerHTML = "<p style=\"margin:0\">Check your links before you generate: nothing filled in yet.</p>"; return; }
+    var html = "<p style=\"margin:0 0 4px\"><strong>Check your links before you generate:</strong></p><ul style=\"margin:0;padding-left:18px\">";
+    rows.forEach(function (r) {
+      var sec = cleanText(r.section) || "(no group yet)";
+      var title = cleanText(r.title) || "(no link text yet)";
+      var url = cleanText(r.url) || "(no web address yet)";
+      html += "<li>" + esc(sec) + " &mdash; " + esc(title) + " &mdash; " + esc(url) + "</li>";
+    });
+    box.innerHTML = html + "</ul>";
+  }
+  function updateHandoff() {
+    var home = cleanText(document.getElementById("homeUrl").value).replace(/\/+$/, "");
+    var where = home ? home + "/llms.txt" : "yoursite.com/llms.txt";
+    document.getElementById("handoffMsg").value = "Hi \u2014 could you please upload the attached file as llms.txt to the main folder of our website, so it opens at " + where + "? Thanks!";
   }
   rowsEl.addEventListener("click", function (e) {
     if (e.target && e.target.hasAttribute("data-remove")) {
       var tr = e.target.closest("tr");
       if (tr) tr.remove();
       if (!rowsEl.querySelectorAll("tr").length) addRow();
+      renderReview();
     }
   });
+  rowsEl.addEventListener("input", renderReview);
+  document.getElementById("homeUrl").addEventListener("input", updateHandoff);
   document.getElementById("addRow").addEventListener("click", function () { addRow(); });
   document.getElementById("loadExample").addEventListener("click", function () {
     fillForm(EXAMPLE);
     document.getElementById("generate").click();
+  });
+  document.getElementById("addGroupsBtn").addEventListener("click", function () {
+    var home = cleanText(document.getElementById("homeUrl").value).replace(/\/+$/, "");
+    addRow({ section: "Menu", title: "Our menu", url: home + "/menu", note: "What we serve" });
+    addRow({ section: "Visit", title: "Visit us", url: home + "/visit", note: "Where to find us" });
+    addRow({ section: "About", title: "About us", url: home + "/about", note: "Our story" });
+    renderReview();
+    document.getElementById("generate").click();
+  });
+  document.getElementById("copyHandoff").addEventListener("click", function () {
+    var msg = document.getElementById("handoffMsg");
+    var done = function () { this.textContent = "Copied!"; var b = this; setTimeout(function () { b.textContent = "Copy this message"; }, 2000); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      var btn = this;
+      navigator.clipboard.writeText(msg.value).then(function () { done.call(btn); });
+    } else {
+      msg.select();
+      document.execCommand("copy");
+      done.call(this);
+    }
+  });
+  document.getElementById("checkGeneratedBtn").addEventListener("click", function () {
+    document.getElementById("pasteInput").value = document.getElementById("output").value;
+    document.getElementById("checkBtn").click();
+    document.getElementById("check-h").scrollIntoView();
   });
   document.getElementById("generate").addEventListener("click", function () {
     var out = document.getElementById("output");
@@ -482,13 +571,19 @@ if (typeof document !== "undefined" && document.getElementById) {
       out.value = text;
       var v = validateLlmsTxt(text);
       stat.textContent = v.lines + " lines · " + v.bytes + " bytes · " + v.links + " links · " + v.sections + " sections";
+      var nm = cleanText(document.getElementById("siteName").value) || "your shop";
+      document.getElementById("outputPreview").textContent = "AI will see: \u201c" + nm + "\u201d, one sentence about your shop, and " + v.sections + " group(s) with " + v.links + " link(s).";
+      document.getElementById("thinWarning").hidden = !(v.links === 0 || v.sections === 0);
       document.getElementById("copyBtn").disabled = false;
       document.getElementById("downloadBtn").disabled = false;
+      document.getElementById("checkGeneratedBtn").disabled = false;
     } catch (err) {
       out.value = "";
       stat.textContent = err.message;
+      document.getElementById("thinWarning").hidden = true;
       document.getElementById("copyBtn").disabled = true;
       document.getElementById("downloadBtn").disabled = true;
+      document.getElementById("checkGeneratedBtn").disabled = true;
     }
     syncLineNumbers();
   });
@@ -512,27 +607,49 @@ if (typeof document !== "undefined" && document.getElementById) {
     document.body.appendChild(a);
     a.click();
     setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+    var btn = this;
+    btn.textContent = "Downloaded!";
+    document.getElementById("downloadNote").hidden = false;
+    setTimeout(function () { btn.textContent = "Download llms.txt"; document.getElementById("downloadNote").hidden = true; }, 4000);
   });
+  function plainCheck(msg) {
+    var m;
+    if ((m = msg.match(/^No H1 found/))) return "No title found. The file should start with your business name.";
+    if ((m = msg.match(/^H1 present: \u201c(.*)\u201d\.$/))) return "Title found: \u201c" + m[1] + "\u201d.";
+    if ((m = msg.match(/^(\d+) H1 headings found/))) return m[1] + " titles found. Only one title is expected.";
+    if (msg === "Summary blockquote present.") return "Intro sentence found.";
+    if (/^No blockquote summary/.test(msg)) return "No intro sentence yet. Add one short sentence about your business under the title.";
+    if ((m = msg.match(/^(\d+) section\(s\) \(H2\) found\.$/))) return "Found " + m[1] + " group(s) of links.";
+    if (/^No H2 sections/.test(msg)) return "No groups yet. Group your links under short headings like Menu or Visit.";
+    if (/^No Markdown links found/.test(msg)) return "No links found. A llms.txt file is a list of links to your pages.";
+    if ((m = msg.match(/^(\d+) link\(s\) found, all absolute\.$/))) return "Found " + m[1] + " link(s).";
+    if ((m = msg.match(/^(\d+) link\(s\) found, (\d+) relative/))) return "Found " + m[1] + " link(s) (" + m[2] + " are short links that use your homepage address).";
+    if ((m = msg.match(/^(\d+) link\(s\) with an empty title\.$/))) return m[1] + " link(s) are missing link text.";
+    if ((m = msg.match(/^(\d+) link\(s\) with an empty URL\.$/))) return m[1] + " link(s) are missing a web address.";
+    if (/^Content looks like an HTML page/.test(msg)) return "This looks like a web page, not an llms.txt file. The wrong file may have been pasted.";
+    if (/^File looks trivial/.test(msg)) return "The file is almost empty.";
+    return msg;
+  }
   document.getElementById("checkBtn").addEventListener("click", function () {
     var text = document.getElementById("pasteInput").value;
     var box = document.getElementById("checkResults");
     if (!text.trim()) { box.innerHTML = "<p class=\"check\"><span class=\"fail\">Empty.</span> Paste a llms.txt file first.</p>"; return; }
     var r = validateLlmsTxt(text);
-    var label = r.verdict === "valid" ? "<span class=\"ok\">Looks valid.</span>"
-      : r.verdict === "valid with warnings" ? "<span class=\"warn\">Valid, with warnings.</span>"
-      : "<span class=\"fail\">Not a usable llms.txt file.</span>";
-    var html = "<p class=\"check\">" + label + " " + r.lines + " lines (" + r.nonEmptyLines + " non-empty) · " + r.chars + " characters · " + r.bytes + " bytes · " + r.links + " links · " + r.sections + " sections.</p>";
+    var label = r.verdict === "valid" ? "<span class=\"ok\">Looks good.</span>"
+      : r.verdict === "valid with warnings" ? "<span class=\"warn\">Usable, with a few things to fix.</span>"
+      : "<span class=\"fail\">Not usable yet.</span>";
+    var html = "<p class=\"check\">" + label + " Found " + r.sections + " group(s) and " + r.links + " link(s).</p>";
     r.checks.forEach(function (c) {
       var cls = c.status === "ok" ? "ok" : c.status === "warn" ? "warn" : "fail";
-      var mark = c.status === "ok" ? "Pass" : c.status === "warn" ? "Warning" : "Fail";
-      html += "<p class=\"check\"><span class=\"" + cls + "\">" + mark + ":</span> " + esc(c.message) + "</p>";
+      var mark = c.status === "ok" ? "Good" : c.status === "warn" ? "Heads up" : "Needs fixing";
+      html += "<p class=\"check\"><span class=\"" + cls + "\">" + mark + ":</span> " + esc(plainCheck(c.message)) + "</p>";
     });
     box.innerHTML = html;
   });
   fillForm({ name: "", description: "", homeUrl: "", baseUrl: "", rows: [
-    { section: "Docs", title: "", url: "", note: "" },
-    { section: "Docs", title: "", url: "", note: "" },
-    { section: "Guides", title: "", url: "", note: "" }
+    { section: "Menu", title: "", url: "", note: "" },
+    { section: "Visit", title: "", url: "", note: "" },
+    { section: "About", title: "", url: "", note: "" }
   ] });
   syncLineNumbers();
 }
