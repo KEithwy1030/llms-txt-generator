@@ -162,6 +162,8 @@
   footer { border-top:1px solid var(--line); margin-top:48px; padding-top:20px; color:var(--muted); font-size:.85rem; }
   .stat { font-size:.85rem; color:var(--muted); margin:6px 0; }
   .plain-box { border:1px solid var(--line); border-left:3px solid var(--mint); background:var(--panel); border-radius:6px; padding:12px 16px; margin:16px 0; }
+  .sample { background:var(--panel); border:1px solid var(--line); border-radius:6px; padding:14px 16px; font-size:.85rem; line-height:1.5; overflow-x:auto; white-space:pre; margin:8px 0 16px; }
+  .sample code { color:var(--text); }
   .plain-box p { margin:0; }
   .thin-warn { border:1px solid var(--amber); background:rgba(255,180,84,.08); border-radius:6px; padding:12px 16px; margin:12px 0; }
   .review { font-size:.85rem; color:var(--muted); margin:10px 0; }
@@ -189,12 +191,21 @@
   <span class="badge">Free &middot; No signup &middot; Runs in your browser</span>
   <h1>llms.txt Generator</h1>
   <p class="tagline">Build a llms.txt file for your website. Fill in your site, add your pages, generate the file, and put it at yoursite.com/llms.txt.</p>
-  <div class="plain-box"><p>This file is a short note you put on your website. It tells AI assistants what your business is and which of your pages matter most. Think of it as a suggestion, not a promise: <strong>not every AI reads this file, and having one does not guarantee an AI will mention your website.</strong> It only gives the ones that do look a better chance of finding the right information.</p></div>
+  <div class="plain-box"><p>This file is a short note you put on your website. It tells AI assistants what your business is and which of your pages matter most. Some AI assistants and tools do look for this file &mdash; when one does, it can describe your business and your pages more accurately. But think of it as a suggestion, not a promise: <strong>not every AI reads this file, and having one does not guarantee an AI will mention your website.</strong></p></div>
+  <p class="muted"><strong>What the finished file looks like:</strong> open each page in your browser and copy its address from the address bar.</p>
+  <pre class="sample"><code># Rose City Bakery
+&gt; A small neighborhood bakery in Portland.
+Base URL: https://rosecitybakery.com/
+## Menu
+- [Today's bread](https://rosecitybakery.com/menu): What we bake today.
+## Visit
+- [Find us](https://rosecitybakery.com/visit): Hours and address.</code></pre>
 </header>
 
 <main>
 <section aria-labelledby="gen-h">
   <h2 id="gen-h">Step 1 &mdash; Generate your llms.txt</h2>
+  <p class="thin-warn"><strong>Heads up:</strong> if your site is on Wix or Squarespace, you usually can&rsquo;t upload a file to the root folder, so this file may not work there. Check their help pages for llms.txt support before you fill this in.</p>
   <p class="muted">Three steps: <strong>1 Generate</strong> &rarr; <strong>2 Check</strong> &rarr; <strong>3 Download</strong>. Check before you download &mdash; the checker is right below. You need at least one page link &mdash; a file with no links can&rsquo;t be downloaded or copied.</p>
   <div class="term">
     <div class="term-bar"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="term-title">llms.txt</span></div>
@@ -211,7 +222,7 @@
           <input type="text" id="homeUrl" placeholder="https://example.com" autocomplete="off">
 
           <h3>Pages to include</h3>
-          <p class="muted" style="font-size:.9rem">Group pages under short headings &mdash; the names are up to you, and one group is fine. Each link gets a one-line note saying what the page is for.</p>
+          <p class="muted" style="font-size:.9rem">Group pages under short headings &mdash; the names are up to you, and one group is fine. Each link gets a one-line note saying what the page is for. Copy each page&rsquo;s address from your browser&rsquo;s address bar.</p>
           <div id="linkRows"></div>
           <datalist id="groupList"></datalist>
           <button class="btn secondary small" id="addRow" type="button">+ Add a page</button>
@@ -246,8 +257,7 @@
   <div class="term">
     <div class="term-bar"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="term-title">Checker</span></div>
     <div class="term-body">
-      <p class="muted">Paste a llms.txt file below. It is checked in your browser only &mdash; nothing is uploaded or sent anywhere.</p>
-      <p class="muted"><strong>This only checks the format.</strong> It does not open your pages or check whether the links really exist.</p>
+      <p class="muted">Paste a llms.txt file below. It is checked in your browser only &mdash; nothing is uploaded or sent anywhere. The file you generate in Step 1 appears here automatically &mdash; press &ldquo;Check this file&rdquo; to check it, or paste a file of your own instead.</p>
       <label for="pasteInput">Paste your llms.txt content</label>
       <textarea id="pasteInput" placeholder="Paste your llms.txt file here."></textarea>
       <div>
@@ -263,7 +273,7 @@
 
 <section aria-labelledby="download-h">
   <h2 id="download-h">Step 3 &mdash; Download your file</h2>
-  <p class="muted">Only download after Step 2 says the format is correct. The buttons stay greyed out until your file has at least one link &mdash; either the file you generated in Step 1, or a file you pasted and checked in Step 2.</p>
+  <p class="muted">Only download after Step 2 says the format is correct. The buttons stay inactive &mdash; you can&rsquo;t click them &mdash; until your file has at least one link &mdash; either the file you generated in Step 1, or a file you pasted and checked in Step 2.</p>
   <div>
     <button class="btn secondary" id="copyBtn" type="button" disabled>Copy</button>
     <button class="btn secondary" id="downloadBtn" type="button" disabled>Download llms.txt</button>
@@ -499,6 +509,7 @@ function validateLlmsTxt(text) {
     if (!/^https?:\/\/\S+/i.test(b)) add("warn", "The Base URL line does not look like a web address. Use the form Base URL: https://example.com/.");
     else add("ok", "Base URL line found: " + b);
   }
+  if (baseLines.length === 0 && relative === 0 && links.length > 0) add("warn", "No Base URL line. The line is optional, but recommended — it tells AI where your homepage is and completes short links like /about.");
   if (relative > 0 && baseLines.length === 0) add("warn", relative + " short link(s) with no Base URL line. Short links will be read against the address the file itself was fetched from — add a Base URL line if they live somewhere else.");
   var looksHtml = /<!doctype\s+html/i.test(raw) || /<html[\s>]/i.test(raw);
   if (looksHtml) add("fail", "Content looks like an HTML page, not a llms.txt file. This often means a soft 404 page was served instead of the file.");
@@ -536,6 +547,8 @@ if (typeof document !== "undefined" && document.getElementById) {
   var outEl = document.getElementById("output");
   var gutterEl = document.getElementById("outGutter");
   var lastCheckWasGenerated = false;
+  var lastGeneratedText = "";
+  var pasteManuallyEdited = false;
   var checkedPasteText = null;
   var generatedHasLinks = false;
   var step3Source = "generated";
@@ -709,13 +722,19 @@ if (typeof document !== "undefined" && document.getElementById) {
     doCheck(true);
     document.getElementById("check-h").scrollIntoView();
   });
-  document.getElementById("pasteInput").addEventListener("input", function () { lastCheckWasGenerated = false; checkedPasteText = null; syncStep3(); });
+  document.getElementById("pasteInput").addEventListener("input", function () { lastCheckWasGenerated = false; checkedPasteText = null; pasteManuallyEdited = true; syncStep3(); });
   function doGenerate(silent) {
     var out = document.getElementById("output");
     var stat = document.getElementById("outputStat");
     try {
       var text = buildLlmsTxt(readForm());
       out.value = text;
+      var prevGenerated = lastGeneratedText;
+      lastGeneratedText = text;
+      var pasteBox = document.getElementById("pasteInput");
+      if (!pasteManuallyEdited || pasteBox.value === "" || pasteBox.value === prevGenerated) {
+        pasteBox.value = text;
+      }
       var v = validateLlmsTxt(text);
       var size = v.bytes >= 1024 ? "about " + (Math.round(v.bytes / 102.4) / 10) + " KB" : "less than 1 KB";
       stat.textContent = v.lines + " lines · " + size + " · " + v.links + " links · " + v.sections + " sections";
@@ -800,6 +819,7 @@ if (typeof document !== "undefined" && document.getElementById) {
     if ((m = msg.match(/^(\d+) link\(s\) have no note\./))) return m[1] === "1" ? "1 link has no note saying what the page is for. A short note helps." : m[1] + " links have no note saying what the page is for. A short note helps.";
     if ((m = msg.match(/^(\d+) link\(s\) point to example/))) return "Those are placeholder addresses, not real pages. Replace them with your own pages.";
     if (/^The file has \d+ blank lines in a row/.test(msg)) return "The file has a run of blank lines in a row. One blank line between sections is enough.";
+    if (/^No Base URL line/.test(msg)) return "No homepage address line. It\u2019s optional, but recommended \u2014 it tells AI where your homepage is and completes short links like /about.";
     if ((m = msg.match(/^(\d+) Base URL lines found/))) return "More than one homepage address line. Only one is expected.";
     if (/^The Base URL line does not look like a web address/.test(msg)) return "The homepage address line does not look like a web address. Use the form Base URL: https://example.com/.";
     if ((m = msg.match(/^Base URL line found: (.*)$/))) return "Homepage address line found.";
@@ -816,11 +836,10 @@ if (typeof document !== "undefined" && document.getElementById) {
     var label = r.verdict === "valid" ? "<span class=\"ok\">Format is correct.</span>"
       : r.verdict === "valid with warnings" ? "<span class=\"warn\">Format is correct, with a few things to fix.</span>"
       : "<span class=\"fail\">Format doesn&rsquo;t pass yet.</span>";
-    var html = "<p class=\"check\"><strong>This check only looks at the format. It does not open your pages, so a mistyped link still passes &mdash; please click each link yourself to make sure it really exists.</strong></p>";
     var caveat = r.verdict === "invalid"
-      ? " This check never opens your pages, so a mistyped link can still pass &mdash; click each link yourself to make sure it really exists."
-      : " Format correct only means the structure is right &mdash; it doesn&rsquo;t mean the links open, so a mistyped link still passes. Click each link yourself to make sure it really exists.";
-    html += "<p class=\"check\">" + label + " Found " + r.sections + (r.sections === 1 ? " group" : " groups") + " and " + r.links + (r.links === 1 ? " link" : " links") + "." + caveat + "</p>";
+      ? "This check only looks at the format. It does not open your pages, so a mistyped link still passes &mdash; click each link yourself to make sure it really exists."
+      : "This check only looks at the format. Format correct only means the structure is right &mdash; it doesn&rsquo;t mean the links open, so a mistyped link still passes. Click each link yourself to make sure it really exists.";
+    var html = "<p class=\"check\">" + label + " " + caveat + " Found " + r.sections + (r.sections === 1 ? " group" : " groups") + " and " + r.links + (r.links === 1 ? " link" : " links") + ".</p>";
     r.checks.forEach(function (c) {
       var cls = c.status === "ok" ? "ok" : c.status === "warn" ? "warn" : c.status === "tip" ? "tip" : "fail";
       var mark = c.status === "ok" ? "Good" : c.status === "warn" ? "Heads up" : c.status === "tip" ? "Tip" : "Needs fixing";
