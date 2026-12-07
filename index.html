@@ -83,7 +83,7 @@
   .side-nav a::before { content:"$ "; color:var(--mint); }
   .side-nav a:hover { color:var(--mint); background:rgba(52,211,153,.06); border-left-color:var(--mint); }
   .side-note { margin-top:auto; font-size:.8rem; color:var(--muted); border-top:1px solid var(--line); padding-top:16px; }
-  .main { flex:1; min-width:0; max-width:1020px; margin:0 auto; padding:0 28px 64px; }
+  .main { flex:1; min-width:0; max-width:1240px; margin:0 auto; padding:0 28px 64px; }
   @media (max-width:900px){
     .layout { display:block; }
     .sidebar { position:static; width:auto; height:auto; border-right:0; border-bottom:1px solid var(--line); padding:12px 20px; flex-direction:row; align-items:center; gap:20px; }
@@ -123,7 +123,7 @@
     .cursor { animation:none; }
     html { scroll-behavior:auto; }
   }
-  .term-grid { display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-top:14px; }
+  .term-grid { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); gap:28px; margin-top:14px; }
   @media (max-width:720px){ .term-grid { grid-template-columns:1fr; } h1 { font-size:1.6rem; } }
 
   label { display:block; font-weight:700; font-size:.85rem; margin:14px 0 4px; color:var(--text); }
@@ -133,15 +133,16 @@
   input::placeholder, textarea::placeholder { color:var(--muted); }
   textarea { min-height:120px; font-size:.85rem; line-height:1.5; resize:vertical; }
   .table-scroll { overflow-x:auto; }
-  table { width:100%; border-collapse:collapse; margin:8px 0; min-width:640px; }
+  table { width:100%; border-collapse:collapse; margin:8px 0; }
   th, td { text-align:left; padding:6px 8px 6px 0; vertical-align:top; }
   th { font-size:.8rem; color:var(--muted); font-weight:700; }
   .link-row input { padding:8px 10px; font-size:.85rem; }
+  .link-row textarea { padding:8px 10px; font-size:.85rem; resize:none; overflow:hidden; overflow-wrap:break-word; word-break:break-word; min-height:0; field-sizing:content; }
 
   /* Output code box with line numbers */
   .codebox { display:flex; border:1px solid var(--line); border-radius:6px; overflow:hidden; background:var(--bg); }
   .gutter { flex:0 0 auto; min-width:2.4em; padding:12px 8px 12px 10px; text-align:right; color:var(--muted); font-size:.85rem; line-height:1.5; white-space:pre; overflow:hidden; user-select:none; border-right:1px solid var(--line); }
-  textarea#output { flex:1; min-height:280px; border:0; border-radius:0; padding:12px; background:transparent; color:var(--text); white-space:pre; overflow-x:auto; word-break:normal; overflow-wrap:normal; }
+  textarea#output { flex:1; min-height:320px; border:0; border-radius:0; padding:12px; background:transparent; color:var(--text); white-space:pre; overflow-x:auto; word-break:normal; overflow-wrap:normal; }
   textarea#output:focus { outline:none; }
   .codebox:focus-within { outline:2px solid var(--mint); outline-offset:0; }
 
@@ -160,6 +161,8 @@
   .check .ok { color:var(--good); font-weight:700; }
   .check .warn { color:var(--warn); font-weight:700; }
   .check .fail { color:var(--bad); font-weight:700; }
+  .check .tip { color:var(--muted); font-weight:700; }
+  #pasteInput { min-height:320px; }
   details { border:1px solid var(--line); border-radius:6px; padding:12px 16px; margin:10px 0; background:var(--panel); }
   details summary { font-weight:700; cursor:pointer; }
   details summary::before { content:"> "; color:var(--mint); }
@@ -214,17 +217,18 @@
           <label for="homeUrl">Homepage URL</label>
           <input type="url" id="homeUrl" placeholder="https://example.com/" autocomplete="off">
 
-          <label for="baseUrl">Base URL <span>&mdash; optional. Leave it blank and your homepage is used. It is only used to complete short links like /about.</span></label>
+          <label for="baseUrl">Homepage address <span>&mdash; optional. Leave it blank and the homepage address above is used instead. It is only used to complete short links like /about.</span></label>
           <input type="url" id="baseUrl" placeholder="https://example.com/" autocomplete="off">
 
           <h3>Pages to include</h3>
           <p class="muted" style="font-size:.9rem">Group pages under short headings &mdash; the names are up to you, and one group is fine. Each link gets a one-line note saying what the page is for.</p>
           <div class="table-scroll">
           <table>
-            <thead><tr><th style="width:14%">Group name</th><th style="width:18%">Link text</th><th style="width:38%">URL</th><th>Note <span style="font-weight:400">(optional)</span></th><th></th></tr></thead>
+            <thead><tr><th style="width:12%">Group name</th><th style="width:16%">Link text</th><th style="width:40%">URL</th><th style="width:24%">Note <span style="font-weight:400">(optional, but recommended)</span></th><th></th></tr></thead>
             <tbody id="linkRows"></tbody>
           </table>
           </div>
+          <datalist id="groupList"></datalist>
           <button class="btn secondary small" id="addRow" type="button">+ Add a page</button>
           <button class="btn secondary small" id="loadExample" type="button">Load example</button>
           <div class="review" id="reviewList" aria-live="polite"></div>
@@ -278,13 +282,13 @@
     <div class="term-body">
       <p class="prompt-line"><span class="prompt">$</span> check-llms-txt <span class="cursor">▋</span></p>
       <p class="muted">Paste a llms.txt file below. It is checked in your browser only &mdash; nothing is uploaded or sent anywhere.</p>
+      <div id="checkResults" aria-live="polite"></div>
       <label for="pasteInput">Paste your llms.txt content</label>
       <textarea id="pasteInput" placeholder="# Example Site&#10;&#10;> An example website with a few pages.&#10;&#10;## About&#10;- [Our story](https://example.com/about): How it started"></textarea>
       <div>
         <button class="btn" id="checkBtn" type="button">Check this file</button>
         <button class="btn secondary" id="checkGeneratedBtn" type="button" disabled>Check the file I just generated</button>
       </div>
-      <div id="checkResults" aria-live="polite"></div>
     </div>
   </div>
 </section>
@@ -340,7 +344,7 @@
 </main>
 
 <footer>
-  <p>llms.txt Generator &mdash; free, no signup, no tracking. The llms.txt format is described at <a href="https://llmstxt.org/">llmstxt.org</a>. This tool generates files following that format: a title with your site name, a short intro, an optional Base URL line, and groups of links.</p>
+  <p>llms.txt Generator &mdash; free, no signup, no tracking. The llms.txt format is described at <a href="https://llmstxt.org/">llmstxt.org</a>. This tool generates files following that format: a title with your site name, a short intro, an optional homepage address line, and groups of links.</p>
 </footer>
 </div>
 </div>
@@ -395,6 +399,17 @@ function byteLength(text) {
   return Buffer.byteLength(text, "utf8");
 }
 
+/* Edit distance between two short strings (for spotting near-identical group names). */
+function lev(a, b) {
+  var m = a.length, n = b.length, d = [], i, j;
+  for (i = 0; i <= m; i++) d[i] = [i];
+  for (j = 0; j <= n; j++) d[0][j] = j;
+  for (i = 1; i <= m; i++) for (j = 1; j <= n; j++) {
+    d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+  }
+  return d[m][n];
+}
+
 function validateLlmsTxt(text) {
   var raw = String(text == null ? "" : text);
   var lines = raw.split(/\r?\n/);
@@ -432,7 +447,7 @@ function validateLlmsTxt(text) {
   lines.forEach(function (l) {
     if (/^- \[[^\]]*\]\([^)]*\)\s*$/.test(l.trim())) noNote++;
   });
-  if (noNote) add("warn", noNote + " link(s) have no note. Add one short line after the link saying what the page is for.");
+  if (noNote) add("tip", noNote + " link(s) have no note. Add one short line after the link saying what the page is for.");
   var exampleLinks = 0;
   links.forEach(function (m) {
     var host = m[2].trim().replace(/^[a-z][a-z0-9+.-]*:\/\//i, "").split("/")[0].toLowerCase();
@@ -445,6 +460,16 @@ function validateLlmsTxt(text) {
     else blankRun = 0;
   });
   if (maxBlank >= 3) add("warn", "The file has " + maxBlank + " blank lines in a row. Tidy it up — one blank line between sections is enough.");
+  var groupNames = lines.filter(function (l) { return l.trim().startsWith("## "); }).map(function (l) { return l.trim().replace(/^##\s+/, ""); });
+  var normName = function (s) { return s.toLowerCase().replace(/\s+/g, " ").trim(); };
+  for (var gi = 0; gi < groupNames.length; gi++) {
+    for (var gj = gi + 1; gj < groupNames.length; gj++) {
+      var ga = normName(groupNames[gi]), gb = normName(groupNames[gj]);
+      if (!ga || !gb) continue;
+      if (ga === gb) add("warn", "Two groups have the same name with different capital letters: \u201c" + groupNames[gi] + "\u201d and \u201c" + groupNames[gj] + "\u201d. Use one spelling.");
+      else if (Math.max(ga.length, gb.length) >= 5 && lev(ga, gb) <= 2) add("warn", "Two groups look almost the same: \u201c" + groupNames[gi] + "\u201d and \u201c" + groupNames[gj] + "\u201d. They may be a typo \u2014 check the spelling.");
+    }
+  }
   var baseLines = lines.filter(function (l) { return /^Base URL:/i.test(l.trim()); });
   if (baseLines.length > 1) add("warn", baseLines.length + " Base URL lines found. Only one is expected.");
   else if (baseLines.length === 1) {
@@ -489,6 +514,8 @@ if (typeof document !== "undefined" && document.getElementById) {
   var rowsEl = document.getElementById("linkRows");
   var outEl = document.getElementById("output");
   var gutterEl = document.getElementById("outGutter");
+  var lastCheckWasGenerated = false;
+  var regenTimer = null;
   function syncLineNumbers() {
     var n = outEl.value ? outEl.value.split("\n").length : 1;
     var nums = [];
@@ -498,10 +525,10 @@ if (typeof document !== "undefined" && document.getElementById) {
   outEl.addEventListener("scroll", function () { gutterEl.scrollTop = outEl.scrollTop; });
   function rowHtml(r) {
     return "<tr class=\"link-row\">" +
-      "<td><input type=\"text\" data-f=\"section\" value=\"" + esc(r.section) + "\" placeholder=\"About\"></td>" +
+      "<td><input type=\"text\" data-f=\"section\" list=\"groupList\" value=\"" + esc(r.section) + "\" placeholder=\"About\"></td>" +
       "<td><input type=\"text\" data-f=\"title\" value=\"" + esc(r.title) + "\" placeholder=\"Our work\"></td>" +
-      "<td><input type=\"url\" data-f=\"url\" value=\"" + esc(r.url) + "\" placeholder=\"https://example.com/about\"></td>" +
-      "<td><input type=\"text\" data-f=\"note\" value=\"" + esc(r.note) + "\" placeholder=\"Page summary\"></td>" +
+      "<td><textarea rows=\"2\" data-f=\"url\" placeholder=\"https://example.com/about\">" + esc(r.url) + "</textarea></td>" +
+      "<td><textarea rows=\"2\" data-f=\"note\" placeholder=\"Page summary\">" + esc(r.note) + "</textarea></td>" +
       "<td><button type=\"button\" class=\"btn secondary small\" data-remove aria-label=\"Remove this page\">&times;</button></td></tr>";
   }
   function esc(s) {
@@ -540,9 +567,20 @@ if (typeof document !== "undefined" && document.getElementById) {
     renderReview();
     updateHandoff();
   }
+  function syncGroupList() {
+    var dl = document.getElementById("groupList");
+    if (!dl) return;
+    var seen = {};
+    readRows().forEach(function (r) {
+      var s = cleanText(r.section);
+      if (s) seen[s] = true;
+    });
+    dl.innerHTML = Object.keys(seen).map(function (s) { return "<option value=\"" + esc(s) + "\">"; }).join("");
+  }
   function renderReview() {
     var box = document.getElementById("reviewList");
     var rows = readRows().filter(function (r) { return cleanText(r.title) || cleanText(r.url) || cleanText(r.section); });
+    syncGroupList();
     if (!rows.length) { box.innerHTML = "<p style=\"margin:0\">Check your links before you generate: nothing filled in yet.</p>"; return; }
     var html = "<p style=\"margin:0 0 4px\"><strong>Check your links before you generate:</strong></p><ul style=\"margin:0;padding-left:18px\">";
     rows.forEach(function (r) {
@@ -564,6 +602,7 @@ if (typeof document !== "undefined" && document.getElementById) {
       if (tr) tr.remove();
       if (!rowsEl.querySelectorAll("tr").length) addRow();
       renderReview();
+      scheduleRegenerate();
     }
   });
   rowsEl.addEventListener("input", renderReview);
@@ -593,10 +632,12 @@ if (typeof document !== "undefined" && document.getElementById) {
   });
   document.getElementById("checkGeneratedBtn").addEventListener("click", function () {
     document.getElementById("pasteInput").value = document.getElementById("output").value;
-    document.getElementById("checkBtn").click();
+    lastCheckWasGenerated = true;
+    doCheck(true);
     document.getElementById("check-h").scrollIntoView();
   });
-  document.getElementById("generate").addEventListener("click", function () {
+  document.getElementById("pasteInput").addEventListener("input", function () { lastCheckWasGenerated = false; });
+  function doGenerate(silent) {
     var out = document.getElementById("output");
     var stat = document.getElementById("outputStat");
     try {
@@ -610,15 +651,29 @@ if (typeof document !== "undefined" && document.getElementById) {
       document.getElementById("copyBtn").disabled = v.links === 0;
       document.getElementById("downloadBtn").disabled = v.links === 0;
       document.getElementById("checkGeneratedBtn").disabled = false;
+      if (lastCheckWasGenerated && v.links > 0) {
+        document.getElementById("pasteInput").value = text;
+        doCheck(false);
+      }
     } catch (err) {
       out.value = "";
-      stat.textContent = err.message;
+      stat.textContent = silent ? "" : err.message;
       document.getElementById("thinWarning").hidden = true;
       document.getElementById("copyBtn").disabled = true;
       document.getElementById("downloadBtn").disabled = true;
       document.getElementById("checkGeneratedBtn").disabled = true;
     }
     syncLineNumbers();
+  }
+  function scheduleRegenerate() {
+    if (regenTimer) clearTimeout(regenTimer);
+    regenTimer = setTimeout(function () { doGenerate(true); }, 400);
+  }
+  document.getElementById("generate").addEventListener("click", function () { doGenerate(false); });
+  /* Any change in the generator re-generates the file, so the shown file is never an old version. */
+  document.getElementById("gen-h").closest("section").addEventListener("input", function () {
+    renderReview();
+    scheduleRegenerate();
   });
   document.getElementById("copyBtn").addEventListener("click", function () {
     var out = document.getElementById("output");
@@ -671,7 +726,7 @@ if (typeof document !== "undefined" && document.getElementById) {
     if (/^File looks trivial/.test(msg)) return "The file is almost empty.";
     return msg;
   }
-  document.getElementById("checkBtn").addEventListener("click", function () {
+  function doCheck(scroll) {
     var text = document.getElementById("pasteInput").value;
     var box = document.getElementById("checkResults");
     if (!text.trim()) { box.innerHTML = "<p class=\"check\"><span class=\"fail\">Empty.</span> Paste a llms.txt file first.</p>"; return; }
@@ -681,13 +736,15 @@ if (typeof document !== "undefined" && document.getElementById) {
       : "<span class=\"fail\">Not usable yet.</span>";
     var html = "<p class=\"check\">" + label + " Found " + r.sections + " group(s) and " + r.links + " link(s).</p>";
     r.checks.forEach(function (c) {
-      var cls = c.status === "ok" ? "ok" : c.status === "warn" ? "warn" : "fail";
-      var mark = c.status === "ok" ? "Good" : c.status === "warn" ? "Heads up" : "Needs fixing";
+      var cls = c.status === "ok" ? "ok" : c.status === "warn" ? "warn" : c.status === "tip" ? "tip" : "fail";
+      var mark = c.status === "ok" ? "Good" : c.status === "warn" ? "Heads up" : c.status === "tip" ? "Tip" : "Needs fixing";
       html += "<p class=\"check\"><span class=\"" + cls + "\">" + mark + ":</span> " + esc(plainCheck(c.message)) + "</p>";
     });
-    html += "<p class=\"muted\" style=\"font-size:.85rem\">This check only looks at the format. It does not open your pages &mdash; please click each link yourself to make sure it really exists.</p>";
+    html += "<p class=\"muted\" style=\"font-size:.85rem\"><strong>This check only looks at the format. It does not open your pages, so a mistyped link still passes &mdash; please click each link yourself to make sure it really exists.</strong></p>";
     box.innerHTML = html;
-  });
+    if (scroll) box.scrollIntoView({ block: "nearest" });
+  }
+  document.getElementById("checkBtn").addEventListener("click", function () { lastCheckWasGenerated = false; doCheck(true); });
   fillForm({ name: "", description: "", homeUrl: "", baseUrl: "", rows: [
     { section: "About", title: "", url: "", note: "" },
     { section: "Services", title: "", url: "", note: "" },
