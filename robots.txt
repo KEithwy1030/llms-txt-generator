@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://llms-txt-generator.vercel.app/sitemap.xml
+Sitemap: https://llms-txt-generator-bice.vercel.app/sitemap.xml
