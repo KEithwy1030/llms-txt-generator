@@ -567,11 +567,17 @@ if (typeof document !== "undefined" && document.getElementById) {
   var checkedPasteText = null;
   var generatedHasLinks = false;
   var step3Source = "generated";
+  var lastCopiedStep3Text = null;
+  var lastDownloadedStep3Text = null;
+  var lastCopiedHandoffText = null;
   function currentStep3Text() {
     if (step3Source === "paste" && checkedPasteText) return checkedPasteText;
     return outEl.value;
   }
   function syncStep3() {
+    var t = currentStep3Text();
+    if (lastCopiedStep3Text !== null && t !== lastCopiedStep3Text) { document.getElementById("copyBtn").textContent = "Copy"; lastCopiedStep3Text = null; }
+    if (lastDownloadedStep3Text !== null && t !== lastDownloadedStep3Text) { document.getElementById("downloadBtn").textContent = "Download llms.txt"; document.getElementById("downloadNote").hidden = true; lastDownloadedStep3Text = null; }
     var enabled = generatedHasLinks || !!checkedPasteText;
     document.getElementById("copyBtn").disabled = !enabled;
     document.getElementById("downloadBtn").disabled = !enabled;
@@ -692,6 +698,7 @@ if (typeof document !== "undefined" && document.getElementById) {
     var home = cleanText(document.getElementById("homeUrl").value).replace(/\/+$/, "");
     var where = home ? home + "/llms.txt" : "yoursite.com/llms.txt";
     document.getElementById("handoffMsg").value = "Hi \u2014 could you please upload the attached file as llms.txt to the main folder of our website, so it opens at " + where + "? Thanks!";
+    if (lastCopiedHandoffText !== null && document.getElementById("handoffMsg").value !== lastCopiedHandoffText) { document.getElementById("copyHandoff").textContent = "Copy this message"; lastCopiedHandoffText = null; }
   }
   rowsEl.addEventListener("click", function (e) {
     if (e.target && e.target.hasAttribute("data-remove")) {
@@ -721,7 +728,7 @@ if (typeof document !== "undefined" && document.getElementById) {
   });
   document.getElementById("copyHandoff").addEventListener("click", function () {
     var msg = document.getElementById("handoffMsg");
-    var done = function () { this.textContent = "Copied!"; var b = this; setTimeout(function () { b.textContent = "Copy this message"; }, 2000); };
+    var done = function () { this.textContent = "Copied!"; lastCopiedHandoffText = msg.value; };
     if (navigator.clipboard && navigator.clipboard.writeText) {
       var btn = this;
       navigator.clipboard.writeText(msg.value).then(function () { done.call(btn); });
@@ -752,7 +759,7 @@ if (typeof document !== "undefined" && document.getElementById) {
       }
       var v = validateLlmsTxt(text);
       var size = v.bytes >= 1024 ? "about " + (Math.round(v.bytes / 102.4) / 10) + " KB" : "less than 1 KB";
-      stat.textContent = v.lines + " lines · " + size + " · " + v.links + " links · " + v.sections + " sections";
+      stat.textContent = v.lines + (v.lines === 1 ? " line · " : " lines · ") + size + " · " + v.links + (v.links === 1 ? " link · " : " links · ") + v.sections + (v.sections === 1 ? " section" : " sections");
       renderOutputLinks(text);
       var nm = cleanText(document.getElementById("siteName").value) || "your website";
       document.getElementById("outputPreview").textContent = "AI will see: \u201c" + nm + "\u201d, one sentence about your website, and " + v.sections + (v.sections === 1 ? " group" : " groups") + " with " + v.links + (v.links === 1 ? " link." : " links.");
@@ -789,7 +796,7 @@ if (typeof document !== "undefined" && document.getElementById) {
   document.getElementById("copyBtn").addEventListener("click", function () {
     var text = currentStep3Text();
     var btn = this;
-    var done = function () { btn.textContent = "Copied!"; setTimeout(function () { btn.textContent = "Copy"; }, 2000); };
+    var done = function () { btn.textContent = "Copied!"; lastCopiedStep3Text = text; };
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(function () { done(); });
     } else {
@@ -813,7 +820,7 @@ if (typeof document !== "undefined" && document.getElementById) {
     var btn = this;
     btn.textContent = "Downloaded!";
     document.getElementById("downloadNote").hidden = false;
-    setTimeout(function () { btn.textContent = "Download llms.txt"; document.getElementById("downloadNote").hidden = true; }, 4000);
+    lastDownloadedStep3Text = currentStep3Text();
   });
   function plainCheck(msg) {
     var m;
