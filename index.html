@@ -205,7 +205,7 @@ Base URL: https://rosecitybakery.com/
 <main>
 <section aria-labelledby="gen-h">
   <h2 id="gen-h">Step 1 &mdash; Generate your llms.txt</h2>
-  <p class="thin-warn"><strong>Heads up:</strong> if your site is on Wix or Squarespace, you usually can&rsquo;t upload a file to the root folder, so this file may not work there. Check their help pages for llms.txt support before you fill this in.</p>
+  <p class="thin-warn"><strong>Heads up:</strong> if your site is on Wix or Squarespace, you usually can&rsquo;t upload a file to the root folder, so this file may not work there. Check their help pages for llms.txt support before you fill this in. If your site is on WordPress, upload the file to the root folder with your hosting account&rsquo;s file manager, or add a file manager plugin from your WordPress dashboard. If you can&rsquo;t find it, send the file and the message in &ldquo;After you generate&rdquo; to the person who manages your website.</p>
   <p class="muted">Three steps: <strong>1 Generate</strong> &rarr; <strong>2 Check</strong> &rarr; <strong>3 Download</strong>. Check before you download &mdash; the checker is right below. You need at least one page link &mdash; a file with no links can&rsquo;t be downloaded or copied.</p>
   <div class="term">
     <div class="term-bar"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="term-title">llms.txt</span></div>
@@ -296,7 +296,7 @@ Base URL: https://rosecitybakery.com/
   </ol>
   <h3>If you manage the website yourself</h3>
   <p>Upload the file with your hosting control panel&rsquo;s file manager into the main folder &mdash; the folder that holds your homepage. You&rsquo;ll find the file manager in your hosting account&rsquo;s dashboard &mdash; look for &ldquo;File Manager&rdquo;. If you can&rsquo;t find it, send the file and the message in &ldquo;After you generate&rdquo; to the person who manages your website instead. Whenever you add or remove important pages, come back here, regenerate the file, and upload it again.</p>
-  <p>Wix and Squarespace generally don&rsquo;t let you upload a file to the root folder. If you use one of them, use your host&rsquo;s file manager instead, or ask their support about llms.txt.</p>
+  <p>Wix and Squarespace generally don&rsquo;t let you upload a file to the root folder. If you use one of them, use your host&rsquo;s file manager instead, or ask their support about llms.txt. On WordPress, use your hosting account&rsquo;s file manager to put the file in the root folder, or add a file manager plugin from your WordPress dashboard.</p>
 </section>
 
 <section aria-labelledby="how-h">
@@ -439,19 +439,29 @@ function validateLlmsTxt(text) {
   });
   function lineOf(idx) { return raw.slice(0, idx).split("\n").length; }
   function lineList(ns) { return ns.length === 1 ? "line " + ns[0] : "lines " + ns.join(", "); }
-  var linkRe = /\[([^\]]*)\]\(([^)]*)\)/g, m, links = [], emptyTitleLines = [], emptyUrlLines = [], relative = 0;
+  var linkRe = /\[([^\]]*)\]\(([^)]*)\)/g, m, links = [], emptyTitleLines = [], emptyUrlLines = [], relative = 0, missingScheme = [];
   while ((m = linkRe.exec(raw)) !== null) {
     links.push(m);
     var ln = lineOf(m.index);
     if (!m[1].trim()) emptyTitleLines.push(ln);
     if (!m[2].trim()) emptyUrlLines.push(ln);
-    else if (!/^[a-z][a-z0-9+.-]*:\/\//i.test(m[2].trim())) relative++;
+    else if (!/^[a-z][a-z0-9+.-]*:\/\//i.test(m[2].trim())) {
+      var u = m[2].trim();
+      var firstSeg = u.split("/")[0];
+      if (u.charAt(0) !== "/" && !/^[a-z][a-z0-9+.-]*:/i.test(u) && firstSeg.indexOf(".") !== -1) missingScheme.push({ line: ln, group: groupByLine[ln] || "Pages", title: m[1].trim() || u, url: u });
+      else relative++;
+    }
   }
   var hasBase = lines.some(function (l) { return /^Base URL:/i.test(l.trim()); });
   if (links.length === 0) add("fail", "No Markdown links found. A llms.txt file is a list of links to your pages.");
   else add("ok", links.length + " link(s) found" + (relative ? ", " + relative + (hasBase ? " relative (resolved against the Base URL)" : " relative (no Base URL line to resolve them)") : ", all absolute") + ".");
   if (emptyTitleLines.length) add("fail", "Link" + (emptyTitleLines.length > 1 ? "s" : "") + " on " + lineList(emptyTitleLines) + (emptyTitleLines.length > 1 ? " have" : " has") + " no link text.");
   if (emptyUrlLines.length) add("fail", "Link" + (emptyUrlLines.length > 1 ? "s" : "") + " on " + lineList(emptyUrlLines) + (emptyUrlLines.length > 1 ? " have" : " has") + " no web address.");
+  if (missingScheme.length) {
+    var shownMs = missingScheme.slice(0, 4).map(function (e) { return "\u201c" + e.title + "\u201d in " + e.group + " (line " + e.line + "): " + e.url; }).join(", ");
+    if (missingScheme.length > 4) shownMs += ", and " + (missingScheme.length - 4) + " more";
+    add("warn", missingScheme.length + (missingScheme.length === 1 ? " link looks" : " links look") + " like a full web address but is missing https:// at the front: " + shownMs + ". Add https:// in front \u2014 a short link would start with / instead.");
+  }
   var seenUrls = {}, dupUrls = {};
   links.forEach(function (m) {
     var u = m[2].trim().toLowerCase();
@@ -499,7 +509,11 @@ function validateLlmsTxt(text) {
     for (var gj = gi + 1; gj < groupNames.length; gj++) {
       var ga = normName(groupNames[gi]), gb = normName(groupNames[gj]);
       if (!ga || !gb) continue;
-      if (ga === gb) add("warn", "Two groups have the same name with different capital letters: \u201c" + groupNames[gi] + "\u201d and \u201c" + groupNames[gj] + "\u201d. Use one spelling.");
+      if (ga === gb) {
+        if (groupNames[gi] === groupNames[gj]) add("warn", "Two groups have the same name: \u201c" + groupNames[gi] + "\u201d. Rename one.");
+        else if (groupNames[gi].toLowerCase() === groupNames[gj].toLowerCase()) add("warn", "Two groups have the same name with different capital letters: \u201c" + groupNames[gi] + "\u201d and \u201c" + groupNames[gj] + "\u201d. Use one spelling.");
+        else add("warn", "Two groups have the same name with different spacing: \u201c" + groupNames[gi] + "\u201d and \u201c" + groupNames[gj] + "\u201d. Use one spelling.");
+      }
       else if (Math.max(ga.length, gb.length) >= 5 && lev(ga, gb) <= 2) add("warn", "Two groups look almost the same: \u201c" + groupNames[gi] + "\u201d and \u201c" + groupNames[gj] + "\u201d. They may be a typo \u2014 check the spelling.");
     }
   }
