@@ -39,7 +39,7 @@
         { "@type": "Question", "name": "Where do I put the generated file?", "acceptedAnswer": { "@type": "Answer", "text": "Upload the file as llms.txt to the main folder of your website, so it is reachable at yoursite.com/llms.txt." } },
         { "@type": "Question", "name": "Will AI assistants actually read my llms.txt?", "acceptedAnswer": { "@type": "Answer", "text": "No guarantee. llms.txt is a proposal, not a standard every assistant follows. It is adopted by documentation platforms and by some AI labs for their own docs, and agents that look for it can use it. Think of it as a helpful signpost, not a promise of being cited or quoted." } },
         { "@type": "Question", "name": "Does anything I type leave my browser?", "acceptedAnswer": { "@type": "Answer", "text": "No. Generating and checking run entirely in your browser. Nothing you type is sent to a server." } },
-        { "@type": "Question", "name": "What should go in each section?", "acceptedAnswer": { "@type": "Answer", "text": "Group your links under short group headings such as Menu, Visit, or About. Each link gets a one-line note saying what the page is for. Keep the file short and let the links carry the detail." } },
+        { "@type": "Question", "name": "What should go in each section?", "acceptedAnswer": { "@type": "Answer", "text": "Group your links under short group headings such as About, Services, or Contact. Each link gets a one-line note saying what the page is for. Keep the file short and let the links carry the detail." } },
         { "@type": "Question", "name": "How long should an llms.txt file be?", "acceptedAnswer": { "@type": "Answer", "text": "Short. A few dozen lines and a handful of links is typical. If the file gets long, trim it to the pages an agent actually needs and link out for the rest." } }
       ]
     }
@@ -141,7 +141,7 @@
   /* Output code box with line numbers */
   .codebox { display:flex; border:1px solid var(--line); border-radius:6px; overflow:hidden; background:var(--bg); }
   .gutter { flex:0 0 auto; min-width:2.4em; padding:12px 8px 12px 10px; text-align:right; color:var(--muted); font-size:.85rem; line-height:1.5; white-space:pre; overflow:hidden; user-select:none; border-right:1px solid var(--line); }
-  textarea#output { flex:1; min-height:280px; border:0; border-radius:0; padding:12px; background:transparent; color:var(--text); }
+  textarea#output { flex:1; min-height:280px; border:0; border-radius:0; padding:12px; background:transparent; color:var(--text); white-space:pre; overflow-x:auto; word-break:normal; overflow-wrap:normal; }
   textarea#output:focus { outline:none; }
   .codebox:focus-within { outline:2px solid var(--mint); outline-offset:0; }
 
@@ -193,7 +193,7 @@
   <span class="badge">Free &middot; No signup &middot; Runs in your browser</span>
   <h1>llms.txt Generator</h1>
   <p class="tagline">Build a llms.txt file for your website. Fill in your site, add your pages, generate the file, and put it at yoursite.com/llms.txt.</p>
-  <div class="plain-box"><p>This file is a short note you put on your website. It tells AI assistants what your business is and which of your pages matter most. Think of it as a suggestion, not a promise: <strong>not every AI reads this file, and having one does not guarantee an AI will mention your shop.</strong> It only gives the ones that do look a better chance of finding the right information.</p></div>
+  <div class="plain-box"><p>This file is a short note you put on your website. It tells AI assistants what your business is and which of your pages matter most. Think of it as a suggestion, not a promise: <strong>not every AI reads this file, and having one does not guarantee an AI will mention your website.</strong> It only gives the ones that do look a better chance of finding the right information.</p></div>
 </header>
 
 <main>
@@ -206,22 +206,22 @@
       <div class="term-grid">
         <div class="term-col">
           <label for="siteName">Site name</label>
-          <input type="text" id="siteName" placeholder="Example Bakery" autocomplete="off">
+          <input type="text" id="siteName" placeholder="Example Site" autocomplete="off">
 
           <label for="siteDesc">One-line description <span>&mdash; a short summary of what the site is</span></label>
-          <input type="text" id="siteDesc" placeholder="A family-run bakery in Portland" autocomplete="off">
+          <input type="text" id="siteDesc" placeholder="A one-line summary of your website" autocomplete="off">
 
           <label for="homeUrl">Homepage URL</label>
-          <input type="url" id="homeUrl" placeholder="https://example-bakery.com/" autocomplete="off">
+          <input type="url" id="homeUrl" placeholder="https://example.com/" autocomplete="off">
 
-          <label for="baseUrl">Base URL <span>&mdash; optional. Leave it blank and your homepage is used. It is only used to complete short links like /menu.</span></label>
-          <input type="url" id="baseUrl" placeholder="https://example-bakery.com/" autocomplete="off">
+          <label for="baseUrl">Base URL <span>&mdash; optional. Leave it blank and your homepage is used. It is only used to complete short links like /about.</span></label>
+          <input type="url" id="baseUrl" placeholder="https://example.com/" autocomplete="off">
 
           <h3>Pages to include</h3>
-          <p class="muted" style="font-size:.9rem">Group pages under short headings such as Menu, Visit, or About. Each link gets a one-line note saying what the page is for.</p>
+          <p class="muted" style="font-size:.9rem">Group pages under short headings &mdash; the names are up to you, and one group is fine. Each link gets a one-line note saying what the page is for.</p>
           <div class="table-scroll">
           <table>
-            <thead><tr><th style="width:16%">Group name</th><th style="width:22%">Link text</th><th style="width:30%">URL</th><th>Note <span style="font-weight:400">(optional)</span></th><th></th></tr></thead>
+            <thead><tr><th style="width:14%">Group name</th><th style="width:18%">Link text</th><th style="width:38%">URL</th><th>Note <span style="font-weight:400">(optional)</span></th><th></th></tr></thead>
             <tbody id="linkRows"></tbody>
           </table>
           </div>
@@ -234,10 +234,11 @@
         </div>
         <div class="term-col">
           <label for="output">Your llms.txt</label>
-          <p class="muted" id="outputPreview" style="font-size:.9rem">AI will see: your shop name, one sentence about it, and the groups and links below.</p>
+          <p class="muted" id="outputPreview" style="font-size:.9rem">AI will see: your website name, one sentence about it, and the groups and links below.</p>
           <div class="thin-warn" id="thinWarning" hidden>
-            <p style="margin:0 0 8px"><strong>Your file is too thin &mdash; it has no links yet.</strong> A file with no links does not help an AI find your pages. Add a few pages above, or use the button below to add three common groups.</p>
+            <p style="margin:0 0 8px"><strong>Your file is too thin &mdash; it has no links yet.</strong> A file with no links does not help an AI find your pages. Add at least one real page link before you can download or copy the file. You can add a few pages above, or use the button below to add three empty groups to fill in.</p>
             <button class="btn small" id="addGroupsBtn" type="button">Add three common groups (Menu / Visit / About)</button>
+            <p class="muted" style="font-size:.85rem;margin:8px 0 0">Only add pages that really exist on your website &mdash; don&rsquo;t publish links to pages that aren&rsquo;t there.</p>
           </div>
           <div class="codebox">
             <div class="gutter" id="outGutter" aria-hidden="true">1</div>
@@ -266,6 +267,7 @@
       </div>
     </li>
     <li><strong>Check it worked.</strong> After they upload it, open your homepage address followed by <code>/llms.txt</code> in your browser &mdash; you should see the file itself. If you see your homepage instead, the file is not in place yet.</li>
+    <li><strong>If you manage the website yourself.</strong> Upload the file with your hosting control panel&rsquo;s file manager (or your site builder&rsquo;s file upload) into the main folder &mdash; the folder that holds your homepage. Some site builders (for example Wix or Squarespace) don&rsquo;t let you place a file at the root: check their help pages for llms.txt support, or use their built-in llms.txt option if they have one. Whenever you add or remove important pages, come back here, regenerate the file, and upload it again.</li>
   </ol>
 </section>
 
@@ -277,7 +279,7 @@
       <p class="prompt-line"><span class="prompt">$</span> check-llms-txt <span class="cursor">▋</span></p>
       <p class="muted">Paste a llms.txt file below. It is checked in your browser only &mdash; nothing is uploaded or sent anywhere.</p>
       <label for="pasteInput">Paste your llms.txt content</label>
-      <textarea id="pasteInput" placeholder="# Example Bakery&#10;&#10;> A family-run bakery in Portland.&#10;&#10;## Menu&#10;- [Our menu](https://example-bakery.com/menu): What is baking this week"></textarea>
+      <textarea id="pasteInput" placeholder="# Example Site&#10;&#10;> An example website with a few pages.&#10;&#10;## About&#10;- [Our story](https://example.com/about): How it started"></textarea>
       <div>
         <button class="btn" id="checkBtn" type="button">Check this file</button>
         <button class="btn secondary" id="checkGeneratedBtn" type="button" disabled>Check the file I just generated</button>
@@ -302,8 +304,8 @@
   <ol class="steps">
     <li><strong>Title.</strong> The first line is your site or business name.</li>
     <li><strong>Intro.</strong> One or two short sentences saying what the site is.</li>
-    <li><strong>Homepage address (optional).</strong> A line telling AI where your homepage is, so short links like <code>/menu</code> can be completed.</li>
-    <li><strong>Groups of links.</strong> Your pages sorted into groups (for example Menu, Visit, About), each link with a one-line note saying what the page is for.</li>
+    <li><strong>Homepage address (optional).</strong> A line in this exact form &mdash; <code>Base URL: https://example.com/</code> &mdash; telling AI where your homepage is, so short links like <code>/about</code> can be completed. The line is optional: leave it out and short links are read against the address the file itself was fetched from. This is the standard form from llmstxt.org (v2.1).</li>
+    <li><strong>Groups of links.</strong> Your pages sorted into groups (for example About, Services, Contact), each link with a one-line note saying what the page is for.</li>
   </ol>
   <p class="muted">Keep it short &mdash; a few dozen lines and a handful of links is typical. The full technical description of the format is at <a href="https://llmstxt.org/">llmstxt.org</a>.</p>
 </section>
@@ -316,7 +318,7 @@
   </details>
   <details>
     <summary>Where do I put the generated file?</summary>
-    <p>Upload the file as llms.txt to the main folder of your website, so it is reachable at yoursite.com/llms.txt. If you do not manage the website yourself, send the file to the person who does &mdash; there is a ready-to-copy message in the &ldquo;After you generate&rdquo; section above.</p>
+    <p>Upload the file as llms.txt to the main folder of your website, so it is reachable at yoursite.com/llms.txt. If you do not manage the website yourself, send the file to the person who does &mdash; there is a ready-to-copy message in the &ldquo;After you generate&rdquo; section above. If you manage the site yourself, use your hosting file manager; some site builders do not allow files at the root &mdash; check their help pages for llms.txt support.</p>
   </details>
   <details>
     <summary>Will AI assistants actually read my llms.txt?</summary>
@@ -328,7 +330,7 @@
   </details>
   <details>
     <summary>What should go in each section?</summary>
-    <p>Group your links under short group headings such as Menu, Visit, or About. Each link gets a one-line note saying what the page is for. Keep the file short &mdash; a few dozen lines is plenty &mdash; and let the links carry the detail.</p>
+    <p>Group your links under short group headings such as About, Services, or Contact. Each link gets a one-line note saying what the page is for. Keep the file short &mdash; a few dozen lines is plenty &mdash; and let the links carry the detail.</p>
   </details>
   <details>
     <summary>How long should an llms.txt file be?</summary>
@@ -338,7 +340,7 @@
 </main>
 
 <footer>
-  <p>llms.txt Generator &mdash; free, no signup, no tracking. The llms.txt format is described at <a href="https://llmstxt.org/">llmstxt.org</a>. This tool generates files following that format: a title with your site name, a short intro, an optional homepage address line, and groups of links.</p>
+  <p>llms.txt Generator &mdash; free, no signup, no tracking. The llms.txt format is described at <a href="https://llmstxt.org/">llmstxt.org</a>. This tool generates files following that format: a title with your site name, a short intro, an optional Base URL line, and groups of links.</p>
 </footer>
 </div>
 </div>
@@ -406,7 +408,7 @@ function validateLlmsTxt(text) {
   var hasQuote = lines.some(function (l) { return l.trim().startsWith(">"); });
   add(hasQuote ? "ok" : "warn", hasQuote ? "Summary blockquote present." : "No blockquote summary. Add a short \u201c> ...\u201d summary under the H1.");
   var h2s = lines.filter(function (l) { return l.trim().startsWith("## "); }).length;
-  add(h2s > 0 ? "ok" : "warn", h2s > 0 ? h2s + " section(s) (H2) found." : "No H2 sections. Group links under H2 headings such as Docs or Guides.");
+  add(h2s > 0 ? "ok" : "warn", h2s > 0 ? h2s + " section(s) (H2) found." : "No H2 sections. Group links under H2 headings such as About or Services.");
   var linkRe = /\[([^\]]*)\]\(([^)]*)\)/g, m, links = [], emptyTitle = 0, emptyUrl = 0, relative = 0;
   while ((m = linkRe.exec(raw)) !== null) {
     links.push(m);
@@ -418,6 +420,39 @@ function validateLlmsTxt(text) {
   else add("ok", links.length + " link(s) found" + (relative ? ", " + relative + " relative (resolved against Base URL or the file URL)" : ", all absolute") + ".");
   if (emptyTitle) add("fail", emptyTitle + " link(s) with an empty title.");
   if (emptyUrl) add("fail", emptyUrl + " link(s) with an empty URL.");
+  var seenUrls = {}, dupUrls = 0;
+  links.forEach(function (m) {
+    var u = m[2].trim().toLowerCase();
+    if (!u) return;
+    if (seenUrls[u]) dupUrls++;
+    seenUrls[u] = true;
+  });
+  if (dupUrls) add("warn", dupUrls + " duplicate link(s): the same web address appears more than once.");
+  var noNote = 0;
+  lines.forEach(function (l) {
+    if (/^- \[[^\]]*\]\([^)]*\)\s*$/.test(l.trim())) noNote++;
+  });
+  if (noNote) add("warn", noNote + " link(s) have no note. Add one short line after the link saying what the page is for.");
+  var exampleLinks = 0;
+  links.forEach(function (m) {
+    var host = m[2].trim().replace(/^[a-z][a-z0-9+.-]*:\/\//i, "").split("/")[0].toLowerCase();
+    if (/(^|\.)example\.(com|org|net)$/.test(host)) exampleLinks++;
+  });
+  if (exampleLinks) add("warn", exampleLinks + " link(s) point to example.com, example.org, or example.net. Those are placeholder addresses, not real pages — replace them with your own pages.");
+  var blankRun = 0, maxBlank = 0;
+  lines.forEach(function (l) {
+    if (!l.trim()) { blankRun++; if (blankRun > maxBlank) maxBlank = blankRun; }
+    else blankRun = 0;
+  });
+  if (maxBlank >= 3) add("warn", "The file has " + maxBlank + " blank lines in a row. Tidy it up — one blank line between sections is enough.");
+  var baseLines = lines.filter(function (l) { return /^Base URL:/i.test(l.trim()); });
+  if (baseLines.length > 1) add("warn", baseLines.length + " Base URL lines found. Only one is expected.");
+  else if (baseLines.length === 1) {
+    var b = baseLines[0].replace(/^Base URL:\s*/i, "").trim();
+    if (!/^https?:\/\/\S+/i.test(b)) add("warn", "The Base URL line does not look like a web address. Use the form Base URL: https://example.com/.");
+    else add("ok", "Base URL line found: " + b);
+  }
+  if (relative > 0 && baseLines.length === 0) add("warn", relative + " short link(s) with no Base URL line. Short links will be read against the address the file itself was fetched from — add a Base URL line if they live somewhere else.");
   var looksHtml = /<!doctype\s+html/i.test(raw) || /<html[\s>]/i.test(raw);
   if (looksHtml) add("fail", "Content looks like an HTML page, not a llms.txt file. This often means a soft 404 page was served instead of the file.");
   var nonWs = raw.replace(/\s+/g, "").length;
@@ -438,14 +473,14 @@ function validateLlmsTxt(text) {
 }
 
 var EXAMPLE = {
-  name: "Example Bakery",
-  description: "A family-run bakery in Portland selling sourdough, pastries, and baking classes.",
-  homeUrl: "https://example-bakery.com/",
-  baseUrl: "https://example-bakery.com/",
+  name: "Example Site",
+  description: "An example website with a few pages.",
+  homeUrl: "https://example.com/",
+  baseUrl: "https://example.com/",
   rows: [
-    { section: "About", title: "Our story", url: "https://example-bakery.com/about", note: "How the bakery started" },
-    { section: "Menu", title: "Seasonal menu", url: "https://example-bakery.com/menu", note: "What is baking this week" },
-    { section: "Classes", title: "Sourdough classes", url: "https://example-bakery.com/classes", note: "Weekend baking classes and booking" }
+    { section: "About", title: "Our story", url: "https://example.com/about", note: "How it started" },
+    { section: "Services", title: "What we offer", url: "https://example.com/services", note: "What we do" },
+    { section: "Contact", title: "Get in touch", url: "https://example.com/contact", note: "How to reach us" }
   ]
 };
 
@@ -463,9 +498,9 @@ if (typeof document !== "undefined" && document.getElementById) {
   outEl.addEventListener("scroll", function () { gutterEl.scrollTop = outEl.scrollTop; });
   function rowHtml(r) {
     return "<tr class=\"link-row\">" +
-      "<td><input type=\"text\" data-f=\"section\" value=\"" + esc(r.section) + "\" placeholder=\"Menu\"></td>" +
-      "<td><input type=\"text\" data-f=\"title\" value=\"" + esc(r.title) + "\" placeholder=\"Our menu\"></td>" +
-      "<td><input type=\"url\" data-f=\"url\" value=\"" + esc(r.url) + "\" placeholder=\"https://example-bakery.com/menu\"></td>" +
+      "<td><input type=\"text\" data-f=\"section\" value=\"" + esc(r.section) + "\" placeholder=\"About\"></td>" +
+      "<td><input type=\"text\" data-f=\"title\" value=\"" + esc(r.title) + "\" placeholder=\"Our work\"></td>" +
+      "<td><input type=\"url\" data-f=\"url\" value=\"" + esc(r.url) + "\" placeholder=\"https://example.com/about\"></td>" +
       "<td><input type=\"text\" data-f=\"note\" value=\"" + esc(r.note) + "\" placeholder=\"Page summary\"></td>" +
       "<td><button type=\"button\" class=\"btn secondary small\" data-remove aria-label=\"Remove this page\">&times;</button></td></tr>";
   }
@@ -539,12 +574,10 @@ if (typeof document !== "undefined" && document.getElementById) {
     document.getElementById("generate").click();
   });
   document.getElementById("addGroupsBtn").addEventListener("click", function () {
-    var home = cleanText(document.getElementById("homeUrl").value).replace(/\/+$/, "");
-    addRow({ section: "Menu", title: "Our menu", url: home + "/menu", note: "What we serve" });
-    addRow({ section: "Visit", title: "Visit us", url: home + "/visit", note: "Where to find us" });
-    addRow({ section: "About", title: "About us", url: home + "/about", note: "Our story" });
+    addRow({ section: "Menu", title: "", url: "", note: "" });
+    addRow({ section: "Visit", title: "", url: "", note: "" });
+    addRow({ section: "About", title: "", url: "", note: "" });
     renderReview();
-    document.getElementById("generate").click();
   });
   document.getElementById("copyHandoff").addEventListener("click", function () {
     var msg = document.getElementById("handoffMsg");
@@ -571,11 +604,11 @@ if (typeof document !== "undefined" && document.getElementById) {
       out.value = text;
       var v = validateLlmsTxt(text);
       stat.textContent = v.lines + " lines · " + v.bytes + " bytes · " + v.links + " links · " + v.sections + " sections";
-      var nm = cleanText(document.getElementById("siteName").value) || "your shop";
-      document.getElementById("outputPreview").textContent = "AI will see: \u201c" + nm + "\u201d, one sentence about your shop, and " + v.sections + " group(s) with " + v.links + " link(s).";
+      var nm = cleanText(document.getElementById("siteName").value) || "your website";
+      document.getElementById("outputPreview").textContent = "AI will see: \u201c" + nm + "\u201d, one sentence about your website, and " + v.sections + " group(s) with " + v.links + " link(s).";
       document.getElementById("thinWarning").hidden = !(v.links === 0 || v.sections === 0);
-      document.getElementById("copyBtn").disabled = false;
-      document.getElementById("downloadBtn").disabled = false;
+      document.getElementById("copyBtn").disabled = v.links === 0;
+      document.getElementById("downloadBtn").disabled = v.links === 0;
       document.getElementById("checkGeneratedBtn").disabled = false;
     } catch (err) {
       out.value = "";
@@ -620,12 +653,20 @@ if (typeof document !== "undefined" && document.getElementById) {
     if (msg === "Summary blockquote present.") return "Intro sentence found.";
     if (/^No blockquote summary/.test(msg)) return "No intro sentence yet. Add one short sentence about your business under the title.";
     if ((m = msg.match(/^(\d+) section\(s\) \(H2\) found\.$/))) return "Found " + m[1] + " group(s) of links.";
-    if (/^No H2 sections/.test(msg)) return "No groups yet. Group your links under short headings like Menu or Visit.";
+    if (/^No H2 sections/.test(msg)) return "No groups yet. Group your links under short headings like About or Services.";
     if (/^No Markdown links found/.test(msg)) return "No links found. A llms.txt file is a list of links to your pages.";
     if ((m = msg.match(/^(\d+) link\(s\) found, all absolute\.$/))) return "Found " + m[1] + " link(s).";
     if ((m = msg.match(/^(\d+) link\(s\) found, (\d+) relative/))) return "Found " + m[1] + " link(s) (" + m[2] + " are short links that use your homepage address).";
     if ((m = msg.match(/^(\d+) link\(s\) with an empty title\.$/))) return m[1] + " link(s) are missing link text.";
     if ((m = msg.match(/^(\d+) link\(s\) with an empty URL\.$/))) return m[1] + " link(s) are missing a web address.";
+    if ((m = msg.match(/^(\d+) duplicate link\(s\)/))) return "The same web address appears more than once. Keep each link once.";
+    if ((m = msg.match(/^(\d+) link\(s\) have no note\./))) return m[1] + " link(s) have no note saying what the page is for. A short note helps.";
+    if ((m = msg.match(/^(\d+) link\(s\) point to example/))) return "Those are placeholder addresses, not real pages. Replace them with your own pages.";
+    if (/^The file has \d+ blank lines in a row/.test(msg)) return "The file has a run of blank lines in a row. One blank line between sections is enough.";
+    if ((m = msg.match(/^(\d+) Base URL lines found/))) return "More than one homepage address line. Only one is expected.";
+    if (/^The Base URL line does not look like a web address/.test(msg)) return "The homepage address line does not look like a web address. Use the form Base URL: https://example.com/.";
+    if ((m = msg.match(/^Base URL line found: (.*)$/))) return "Homepage address line found.";
+    if ((m = msg.match(/^(\d+) short link\(s\) with no Base URL line/))) return "Short links with no homepage address line. They will be read against the file's own address.";
     if (/^Content looks like an HTML page/.test(msg)) return "This looks like a web page, not an llms.txt file. The wrong file may have been pasted.";
     if (/^File looks trivial/.test(msg)) return "The file is almost empty.";
     return msg;
@@ -644,12 +685,13 @@ if (typeof document !== "undefined" && document.getElementById) {
       var mark = c.status === "ok" ? "Good" : c.status === "warn" ? "Heads up" : "Needs fixing";
       html += "<p class=\"check\"><span class=\"" + cls + "\">" + mark + ":</span> " + esc(plainCheck(c.message)) + "</p>";
     });
+    html += "<p class=\"muted\" style=\"font-size:.85rem\">This check only looks at the format. It does not open your pages &mdash; please click each link yourself to make sure it really exists.</p>";
     box.innerHTML = html;
   });
   fillForm({ name: "", description: "", homeUrl: "", baseUrl: "", rows: [
-    { section: "Menu", title: "", url: "", note: "" },
-    { section: "Visit", title: "", url: "", note: "" },
-    { section: "About", title: "", url: "", note: "" }
+    { section: "About", title: "", url: "", note: "" },
+    { section: "Services", title: "", url: "", note: "" },
+    { section: "Contact", title: "", url: "", note: "" }
   ] });
   syncLineNumbers();
 }
