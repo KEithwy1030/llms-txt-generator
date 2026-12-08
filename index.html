@@ -1,6 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7BMGBBFSR3"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-7BMGBBFSR3');
+</script>
   <meta name="google-site-verification" content="_TzJS8R0X5cdqI3E9GhXv39p3ehD7FemOH0FxWCYoy4" />
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -758,6 +766,7 @@ if (typeof document !== "undefined" && document.getElementById) {
   });
   document.getElementById("pasteInput").addEventListener("input", function () { lastCheckWasGenerated = false; checkedPasteText = null; pasteManuallyEdited = true; syncStep3(); });
   function doGenerate(silent) {
+    if (!silent && typeof gtag === 'function') { try { gtag('event', 'generate'); } catch (e) {} }
     var out = document.getElementById("output");
     var stat = document.getElementById("outputStat");
     try {
