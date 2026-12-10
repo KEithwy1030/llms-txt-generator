@@ -1,1 +1,1 @@
-{"$schema":"https://openapi.vercel.sh/vercel.json","cleanUrls":true}
+{"$schema":"https://openapi.vercel.sh/vercel.json","cleanUrls":true,"rewrites":[{"destination":"/api/serve?file=index.html&path=/","source":"/"},{"destination":"/api/serve?file=index.html&path=/index.html","source":"/index.html"},{"destination":"/api/serve?file=llms.txt&path=/llms.txt","source":"/llms.txt"},{"destination":"/api/serve?file=robots.txt&path=/robots.txt","source":"/robots.txt"},{"destination":"/api/serve?file=sitemap.xml&path=/sitemap.xml","source":"/sitemap.xml"}]}
