@@ -25,6 +25,8 @@
 <meta property="og:description" content="Fill in your details and generate a llms.txt file for your website. Free, no signup, runs entirely in your browser.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://llms-txt-generator-bice.vercel.app/">
+<meta property="og:image" content="https://llms-txt-generator-bice.vercel.app/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="robots" content="index, follow">
 <script type="application/ld+json">
 {
@@ -358,8 +360,9 @@ Base URL: https://rosecitybakery.com/
 </main>
 
 <footer>
-  <p>llms.txt Generator &mdash; free, no signup, no tracking. The llms.txt format is described at <a href="https://llmstxt.org/">llmstxt.org</a>. This tool generates files following that format: a title with your site name, a short intro, an optional homepage address line, and groups of links.</p>
+  <p>llms.txt Generator &mdash; free, no signup. The llms.txt format is described at <a href="https://llmstxt.org/">llmstxt.org</a>. This tool generates files following that format: a title with your site name, a short intro, an optional homepage address line, and groups of links.</p>
   <p>More free tools from the same maker: <a href="https://concrete-calculator-eta.vercel.app/">Concrete Calculator</a> &mdash; work out how much concrete, how many bags, and what it costs &middot; <a href="https://etsy-fee-calculator-two.vercel.app/">Etsy Fee Calculator</a> &mdash; work out Etsy fees and profit per order.</p>
+  <p><a href="/privacy">Privacy</a> &middot; Contact: <a href="mailto:hugo@kaimomedia.com">hugo@kaimomedia.com</a></p>
 </footer>
 </div>
 </div>
@@ -914,6 +917,18 @@ if (typeof document !== "undefined" && document.getElementById) {
   ] });
   syncLineNumbers();
 }
+</script>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest ? e.target.closest('a[href]') : null;
+  if (!a) return;
+  try {
+    var url = new URL(a.href);
+    if (url.origin !== window.location.origin && typeof gtag === 'function') {
+      gtag('event', 'outbound_click', { link_url: url.href });
+    }
+  } catch (err) {}
+});
 </script>
 </body>
 </html>
